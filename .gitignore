@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+*.db
+*.sqlite*
+generated_certificates/*
+!generated_certificates/.gitkeep
+data/raw/*
+!data/raw/sample_participants.csv
+data/processed/*
+!data/processed/.gitkeep

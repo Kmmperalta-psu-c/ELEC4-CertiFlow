@@ -1,0 +1,158 @@
+
+// CertiFlow Dashboard Interactions
+
+const sidebar = document.getElementById("sidebar");
+const menuButton = document.getElementById("menuButton");
+const themeButton = document.getElementById("themeButton");
+const csvFile = document.getElementById("csvFile");
+const uploadZone = document.getElementById("uploadZone");
+const fileStatus = document.getElementById("fileStatus");
+
+// Light and dark mode
+
+function applyTheme(isDark) {
+    document.body.classList.toggle("dark", isDark);
+
+    themeButton.textContent = isDark ? "\u2600" : "\u263D";
+    themeButton.setAttribute("aria-pressed", String(isDark));
+    themeButton.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+}
+
+applyTheme(localStorage.getItem("certiflow-theme") === "dark");
+
+themeButton.addEventListener("click", () => {
+    const isDark = !document.body.classList.contains("dark");
+
+    applyTheme(isDark);
+
+    localStorage.setItem(
+        "certiflow-theme",
+        isDark ? "dark" : "light"
+    );
+});
+
+// Responsive mobile sidebar
+
+function closeSidebar() {
+    sidebar.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+}
+
+menuButton.addEventListener("click", () => {
+    const isOpen = sidebar.classList.toggle("open");
+
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+});
+
+document.addEventListener("click", (event) => {
+    if (
+        !sidebar.contains(event.target) &&
+        !menuButton.contains(event.target)
+    ) {
+        closeSidebar();
+    }
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        closeSidebar();
+    }
+});
+
+// Active navigation
+
+const navLinks = document.querySelectorAll(
+    '.nav-link[href^="#"]'
+);
+
+navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+        navLinks.forEach((item) => {
+            item.classList.remove("active");
+            item.removeAttribute("aria-current");
+        });
+
+        link.classList.add("active");
+        link.setAttribute("aria-current", "location");
+
+        closeSidebar();
+    });
+});
+
+// CSV file selection and validation
+
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
+
+function validateFile(file) {
+    fileStatus.classList.remove("error");
+
+    if (!file) {
+        fileStatus.textContent = "No file selected";
+        return false;
+    }
+
+    if (!file.name.toLowerCase().endsWith(".csv")) {
+        fileStatus.textContent =
+            "Invalid file type. Please select a CSV file.";
+
+        fileStatus.classList.add("error");
+        csvFile.value = "";
+        return false;
+    }
+
+    if (file.size === 0) {
+        fileStatus.textContent = "The selected CSV file is empty.";
+
+        fileStatus.classList.add("error");
+        csvFile.value = "";
+        return false;
+    }
+
+    if (file.size > MAX_FILE_SIZE) {
+        fileStatus.textContent =
+            "File exceeds the maximum size of 10 MB.";
+
+        fileStatus.classList.add("error");
+        csvFile.value = "";
+        return false;
+    }
+
+    const fileSize = (file.size / 1024).toFixed(2);
+
+    fileStatus.textContent =
+        `Selected: ${file.name} (${fileSize} KB). ` +
+        "Ready for server-side validation.";
+
+    return true;
+}
+
+csvFile.addEventListener("change", () => {
+    validateFile(csvFile.files[0]);
+});
+
+// Drag and drop
+
+uploadZone.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    uploadZone.classList.add("dragover");
+});
+
+uploadZone.addEventListener("dragleave", () => {
+    uploadZone.classList.remove("dragover");
+});
+
+uploadZone.addEventListener("drop", (event) => {
+    event.preventDefault();
+    uploadZone.classList.remove("dragover");
+
+    const file = event.dataTransfer.files[0];
+
+    if (validateFile(file)) {
+        const transfer = new DataTransfer();
+        transfer.items.add(file);
+        csvFile.files = transfer.files;
+    }
+});

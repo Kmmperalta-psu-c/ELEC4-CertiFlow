@@ -1,18 +1,179 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CertiFlow | Starter</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CertiFlow | Organizer Dashboard</title>
+
+    <link rel="icon" type="image/svg+xml" sizes="any"
+          href="{{ url_for('static', filename='images/favicon.svg', v=3) }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-<header><strong>CertiFlow</strong><span>ELEC4 · CS-20</span></header>
-<main>
-  <p class="eyebrow">SEMINAR CERTIFICATES</p>
-  <h1>Certificate workspace</h1>
-  <p>Seminar Certificate Generator and Mail-Merge Automation</p>
-  <section class="panel"><h2>Project setup</h2><p>The Flask starter is running. Certificate features will be added in the next development phases.</p><a href="{{ url_for('health') }}">Check server status</a></section>
-  <section class="panel"><h2>Planned modules</h2><ul><li>Participant import and validation</li><li>Certificate templates and PDF generation</li><li>Verification and email delivery</li></ul></section>
-</main>
-</body></html>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h2>CertiFlow</h2>
+                <small>Certificate Automation</small>
+            </div>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav>
+            <a class="nav-link active" href="#dashboard">Dashboard</a>
+            <a class="nav-link" href="#seminars">Seminars</a>
+            <a class="nav-link" href="#participants">Participants</a>
+            <a class="nav-link" href="#certificates">Certificates</a>
+            <a class="nav-link" href="#delivery">Email Delivery</a>
+        </nav>
+
+        <p class="nav-label">SYSTEM</p>
+
+        <nav>
+            <a class="nav-link" href="{{ url_for('health') }}">
+                API Status
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            ELEC4 Python | CS-20
+        </div>
+
+    </aside>
+
+    <main class="workspace" id="dashboard">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button id="menuButton" class="icon-button"
+                        aria-label="Toggle navigation"
+                        aria-expanded="false">
+                    &#9776;
+                </button>
+
+                <span>Workspace / Dashboard</span>
+            </div>
+
+            <button id="themeButton" class="icon-button"
+                    aria-label="Toggle dark mode">
+                &#9789;
+            </button>
+        </header>
+
+        <div class="content">
+
+            <section class="welcome">
+                <p class="eyebrow">ORGANIZER WORKSPACE</p>
+                <h1>Welcome to CertiFlow</h1>
+                <p>Manage, generate and deliver seminar certificates.</p>
+            </section>
+
+            <section class="hero">
+
+                <div>
+                    <p class="eyebrow">CERTIFICATE AUTOMATION</p>
+                    <h2>Recognize achievements.<br>Without the paperwork.</h2>
+                    <p>
+                        Simplify participant management and
+                        personalized certificate generation.
+                    </p>
+                </div>
+
+                <div class="certificate-preview">
+                    <small>CERTIFLOW</small>
+                    <h2>CERTIFICATE</h2>
+                    <small>OF PARTICIPATION</small>
+                    <h3>Participant Name</h3>
+                    <p>Seminar Certificate Preview</p>
+                </div>
+
+            </section>
+
+            <p class="section-label">WORKSPACE OVERVIEW</p>
+
+            <section class="stats">
+
+                <article class="stat-card">
+                    <p>Total Participants</p>
+                    <h2 id="participantCount">--</h2>
+                    <small>Awaiting database connection</small>
+                </article>
+
+                <article class="stat-card">
+                    <p>Certificates Generated</p>
+                    <h2 id="certificateCount">--</h2>
+                    <small>Awaiting database connection</small>
+                </article>
+
+                <article class="stat-card">
+                    <p>Emails Sent</p>
+                    <h2 id="emailCount">--</h2>
+                    <small>Awaiting delivery integration</small>
+                </article>
+
+                <article class="stat-card">
+                    <p>Pending Delivery</p>
+                    <h2 id="pendingCount">--</h2>
+                    <small>Awaiting delivery integration</small>
+                </article>
+
+            </section>
+
+            <section class="panel" id="participants">
+
+                <h2>Import Participants</h2>
+
+                <p>Select a CSV file containing seminar participant records.</p>
+
+                <div class="upload-zone" id="uploadZone">
+
+                    <div class="upload-icon">&#8593;</div>
+
+                    <h3>Drag and drop your CSV file</h3>
+                    <p>CSV files only. Maximum size: 10 MB.</p>
+
+                    <input type="file" id="csvFile" accept=".csv"
+                           aria-label="Select participant CSV file">
+
+                    <p id="fileStatus" aria-live="polite">
+                        No file selected
+                    </p>
+
+                </div>
+
+            </section>
+
+            <section class="panel" id="seminars">
+                <h2>Seminars</h2>
+                <p>Seminar management will be available after backend integration.</p>
+            </section>
+
+            <section class="panel" id="certificates">
+                <h2>Certificates</h2>
+                <p>Batch PDF generation will be connected to the processing pipeline.</p>
+            </section>
+
+            <section class="panel" id="delivery">
+                <h2>Email Delivery</h2>
+                <p>Delivery logs and resend functionality will be added here.</p>
+            </section>
+
+            <footer>
+                CertiFlow &copy; 2026 | ELEC4 Python | CS-20
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

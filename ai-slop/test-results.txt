@@ -1,0 +1,36 @@
+test_duplicate_participants (__main__.TestCSVImport.test_duplicate_participants) ... FAIL
+test_invalid_email (__main__.TestCSVImport.test_invalid_email) ... FAIL
+test_missing_name (__main__.TestCSVImport.test_missing_name) ... FAIL
+test_valid_participant (__main__.TestCSVImport.test_valid_participant) ... ok
+
+======================================================================
+FAIL: test_duplicate_participants (__main__.TestCSVImport.test_duplicate_participants)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Hello\Desktop\ELEC4-CertiFlow\ai-slop\test_csv_import.py", line 40, in test_duplicate_participants
+    self.assertEqual(len(import_participants(self.file)), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_invalid_email (__main__.TestCSVImport.test_invalid_email)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Hello\Desktop\ELEC4-CertiFlow\ai-slop\test_csv_import.py", line 32, in test_invalid_email
+    self.assertEqual(len(import_participants(self.file)), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_missing_name (__main__.TestCSVImport.test_missing_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Hello\Desktop\ELEC4-CertiFlow\ai-slop\test_csv_import.py", line 26, in test_missing_name
+    self.assertEqual(len(import_participants(self.file)), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.015s
+
+FAILED (failures=3)

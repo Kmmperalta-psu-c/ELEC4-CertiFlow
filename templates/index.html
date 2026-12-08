@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>CertiFlow | Organizer Dashboard</title>
+    <title>CertiFlow | Dashboard</title>
 
     <link rel="icon" type="image/svg+xml" sizes="any"
           href="{{ url_for('static', filename='images/favicon.svg', v=3) }}">
@@ -27,11 +27,37 @@
         <p class="nav-label">WORKSPACE</p>
 
         <nav>
-            <a class="nav-link active" href="#dashboard">Dashboard</a>
-            <a class="nav-link" href="#seminars">Seminars</a>
-            <a class="nav-link" href="#participants">Participants</a>
-            <a class="nav-link" href="#certificates">Certificates</a>
-            <a class="nav-link" href="#delivery">Email Delivery</a>
+            <a class="nav-link active" href="#dashboard">
+                Dashboard
+            </a>
+
+            {% if g.user['role'] in ['admin', 'organizer'] %}
+
+            <a class="nav-link" href="#seminars">
+                Seminars
+            </a>
+
+            <a class="nav-link" href="#participantManagement">
+    Participants
+</a>
+
+<a class="nav-link" href="#participants">
+    CSV Import
+ </a>
+
+            {% endif %}
+
+            <a class="nav-link" href="#certificates">
+                Certificates
+            </a>
+
+            {% if g.user['role'] in ['admin', 'organizer'] %}
+
+            <a class="nav-link" href="#delivery">
+                Email Delivery
+            </a>
+
+            {% endif %}
         </nav>
 
         <p class="nav-label">SYSTEM</p>
@@ -43,7 +69,26 @@
         </nav>
 
         <div class="sidebar-footer">
-            ELEC4 Python | CS-20
+
+            <div class="user-profile">
+                <strong>{{ g.user['full_name'] }}</strong>
+                <p>{{ g.user['role'] | title }}</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('auth.logout') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ get_csrf_token() }}">
+
+                <button type="submit" class="logout-button">
+                    Sign out
+                </button>
+
+            </form>
+
+            <small>ELEC4 Python | CS-20</small>
+
         </div>
 
     </aside>
@@ -51,7 +96,9 @@
     <main class="workspace" id="dashboard">
 
         <header class="topbar">
+
             <div class="topbar-left">
+
                 <button id="menuButton" class="icon-button"
                         aria-label="Toggle navigation"
                         aria-expanded="false">
@@ -59,39 +106,62 @@
                 </button>
 
                 <span>Workspace / Dashboard</span>
+
             </div>
 
             <button id="themeButton" class="icon-button"
                     aria-label="Toggle dark mode">
                 &#9789;
             </button>
+
         </header>
 
         <div class="content">
 
             <section class="welcome">
-                <p class="eyebrow">ORGANIZER WORKSPACE</p>
+
+                <p class="eyebrow">
+                    {{ g.user['role'] | upper }} WORKSPACE
+                </p>
+
                 <h1>Welcome to CertiFlow</h1>
+
+                {% if g.user['role'] == 'participant' %}
+                <p>View your seminar and certificate records.</p>
+                {% else %}
                 <p>Manage, generate and deliver seminar certificates.</p>
+                {% endif %}
+
             </section>
 
             <section class="hero">
 
                 <div>
-                    <p class="eyebrow">CERTIFICATE AUTOMATION</p>
-                    <h2>Recognize achievements.<br>Without the paperwork.</h2>
+
+                    <p class="eyebrow">
+                        CERTIFICATE AUTOMATION
+                    </p>
+
+                    <h2>
+                        Recognize achievements.<br>
+                        Without the paperwork.
+                    </h2>
+
                     <p>
                         Simplify participant management and
                         personalized certificate generation.
                     </p>
+
                 </div>
 
                 <div class="certificate-preview">
+
                     <small>CERTIFLOW</small>
                     <h2>CERTIFICATE</h2>
                     <small>OF PARTICIPATION</small>
                     <h3>Participant Name</h3>
                     <p>Seminar Certificate Preview</p>
+
                 </div>
 
             </section>
@@ -103,43 +173,369 @@
                 <article class="stat-card">
                     <p>Total Participants</p>
                     <h2 id="participantCount">--</h2>
-                    <small>Awaiting database connection</small>
+                    <small>Based on accessible records</small>
                 </article>
 
                 <article class="stat-card">
                     <p>Certificates Generated</p>
                     <h2 id="certificateCount">--</h2>
-                    <small>Awaiting database connection</small>
+                    <small>Based on accessible records</small>
                 </article>
 
                 <article class="stat-card">
                     <p>Emails Sent</p>
                     <h2 id="emailCount">--</h2>
-                    <small>Awaiting delivery integration</small>
+                    <small>Based on delivery records</small>
                 </article>
 
                 <article class="stat-card">
                     <p>Pending Delivery</p>
                     <h2 id="pendingCount">--</h2>
-                    <small>Awaiting delivery integration</small>
+                    <small>Based on delivery records</small>
                 </article>
 
             </section>
+
+            {% if g.user['role'] in ['admin', 'organizer'] %}
+
+            <!-- SEMINAR MANAGEMENT -->
+
+            <section class="panel" id="seminars">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Seminar Management</h2>
+
+                        <p>
+                            Create and manage your seminar records.
+                        </p>
+                    </div>
+
+                    <button type="button"
+                            class="primary-button"
+                            id="addSeminarButton">
+
+                        + Add Seminar
+
+                    </button>
+
+                </div>
+
+                <input type="hidden"
+                       id="seminarCsrfToken"
+                       value="{{ get_csrf_token() }}">
+
+                <input type="search"
+                       id="seminarSearch"
+                       class="search-input"
+                       placeholder="Search seminars..."
+                       aria-label="Search seminars">
+
+                <p id="seminarMessage" role="status"></p>
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Seminar Title</th>
+                                <th>Venue</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="seminarTableBody">
+
+                            <tr>
+                                <td colspan="5">
+                                    Loading seminars...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- ADD AND EDIT SEMINAR MODAL -->
+
+                <dialog id="seminarModal" class="form-modal"
+                        aria-labelledby="seminarModalTitle">
+
+                    <form id="seminarForm">
+
+                        <h2 id="seminarModalTitle">
+                            Add Seminar
+                        </h2>
+
+                        <input type="hidden" id="seminarId">
+
+                        <label for="seminarTitle">
+                            Seminar Title
+                        </label>
+
+                        <input type="text"
+                               id="seminarTitle"
+                               required>
+
+                        <label for="seminarDescription">
+                            Description
+                        </label>
+
+                        <textarea id="seminarDescription"
+                                  rows="3"></textarea>
+
+                        <label for="seminarVenue">
+                            Venue
+                        </label>
+
+                        <input type="text"
+                               id="seminarVenue"
+                               required>
+
+                        <label for="seminarDate">
+                            Seminar Date
+                        </label>
+
+                        <input type="date"
+                               id="seminarDate"
+                               required>
+
+                        <label for="seminarStatus">
+                            Status
+                        </label>
+
+                        <select id="seminarStatus">
+
+                            <option value="upcoming">
+                                Upcoming
+                            </option>
+
+                            <option value="completed">
+                                Completed
+                            </option>
+
+                            <option value="cancelled">
+                                Cancelled
+                            </option>
+
+                        </select>
+
+                        <p id="seminarFormMessage"
+                           role="alert"></p>
+
+                        <div class="modal-actions">
+
+                            <button type="button"
+                                    class="secondary-button"
+                                    id="cancelSeminarButton">
+
+                                Cancel
+
+                            </button>
+
+                            <button type="submit"
+                                    class="primary-button">
+
+                                Save Seminar
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </dialog>
+
+            </section>
+
+            <!-- PARTICIPANT IMPORT -->
+
+<!-- PARTICIPANT MANAGEMENT -->
+
+<section class="panel" id="participantManagement">
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Participant Management</h2>
+            <p>Manage seminar participants and attendance records.</p>
+        </div>
+
+        <button type="button"
+                class="primary-button"
+                id="addParticipantButton">
+
+            + Add Participant
+
+        </button>
+
+    </div>
+
+    <input type="hidden"
+           id="participantCsrfToken"
+           value="{{ get_csrf_token() }}">
+
+    <input type="search"
+           id="participantSearch"
+           class="search-input"
+           placeholder="Search participants..."
+           aria-label="Search participants">
+
+    <p id="participantMessage" role="status"></p>
+
+    <div class="table-wrapper">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Organization</th>
+                    <th>Seminar</th>
+                    <th>Attendance</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="participantTableBody">
+
+                <tr>
+                    <td colspan="6">
+                        Loading participants...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- ADD AND EDIT PARTICIPANT MODAL -->
+
+    <dialog id="participantModal"
+            class="form-modal"
+            aria-labelledby="participantModalTitle">
+
+        <form id="participantForm">
+
+            <h2 id="participantModalTitle">
+                Add Participant
+            </h2>
+
+            <input type="hidden" id="participantId">
+
+            <label for="participantSeminar">
+                Seminar
+            </label>
+
+            <select id="participantSeminar" required>
+                <option value="">Select seminar</option>
+            </select>
+
+            <label for="participantName">
+                Full Name
+            </label>
+
+            <input type="text"
+                   id="participantName"
+                   required>
+
+            <label for="participantEmail">
+                Email Address
+            </label>
+
+            <input type="email"
+                   id="participantEmail"
+                   required>
+
+            <label for="participantOrganization">
+                Organization
+            </label>
+
+            <input type="text"
+                   id="participantOrganization">
+
+            <label for="participantAttendance">
+                Attendance Status
+            </label>
+
+            <select id="participantAttendance">
+
+                <option value="pending">
+                    Pending
+                </option>
+
+                <option value="attended">
+                    Attended
+                </option>
+
+                <option value="absent">
+                    Absent
+                </option>
+
+            </select>
+
+            <p id="participantFormMessage"
+               role="alert"></p>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="secondary-button"
+                        id="cancelParticipantButton">
+
+                    Cancel
+
+                </button>
+
+                <button type="submit"
+                        class="primary-button">
+
+                    Save Participant
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+</section>
+
 
             <section class="panel" id="participants">
 
                 <h2>Import Participants</h2>
 
-                <p>Select a CSV file containing seminar participant records.</p>
+                <p>
+                    Select a CSV file containing seminar
+                    participant records.
+                </p>
 
                 <div class="upload-zone" id="uploadZone">
 
                     <div class="upload-icon">&#8593;</div>
 
                     <h3>Drag and drop your CSV file</h3>
-                    <p>CSV files only. Maximum size: 10 MB.</p>
 
-                    <input type="file" id="csvFile" accept=".csv"
+                    <p>
+                        CSV files only. Maximum size: 10 MB.
+                    </p>
+
+                    <input type="file"
+                           id="csvFile"
+                           accept=".csv"
                            aria-label="Select participant CSV file">
 
                     <p id="fileStatus" aria-live="polite">
@@ -150,20 +546,48 @@
 
             </section>
 
-            <section class="panel" id="seminars">
-                <h2>Seminars</h2>
-                <p>Seminar management will be available after backend integration.</p>
-            </section>
+            {% endif %}
+
+            <!-- CERTIFICATES -->
 
             <section class="panel" id="certificates">
+
                 <h2>Certificates</h2>
-                <p>Batch PDF generation will be connected to the processing pipeline.</p>
+
+                {% if g.user['role'] == 'participant' %}
+
+                <p>
+                    Your certificates will be displayed
+                    once certificate verification is available.
+                </p>
+
+                {% else %}
+
+                <p>
+                    Batch PDF generation will be connected
+                    to the processing pipeline.
+                </p>
+
+                {% endif %}
+
             </section>
 
+            {% if g.user['role'] in ['admin', 'organizer'] %}
+
+            <!-- EMAIL DELIVERY -->
+
             <section class="panel" id="delivery">
+
                 <h2>Email Delivery</h2>
-                <p>Delivery logs and resend functionality will be added here.</p>
+
+                <p>
+                    Delivery logs and resend functionality
+                    will be added here.
+                </p>
+
             </section>
+
+            {% endif %}
 
             <footer>
                 CertiFlow &copy; 2026 | ELEC4 Python | CS-20
@@ -174,6 +598,20 @@
     </main>
 
     <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/seminars.js') }}"></script>
+
+</body>
+</html>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/seminars.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/participants.js') }}"></script>
 
 </body>
 </html>

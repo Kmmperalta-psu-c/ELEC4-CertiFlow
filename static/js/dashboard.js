@@ -1,4 +1,3 @@
-
 // CertiFlow Dashboard Interactions
 
 const sidebar = document.getElementById("sidebar");
@@ -129,30 +128,79 @@ function validateFile(file) {
     return true;
 }
 
-csvFile.addEventListener("change", () => {
-    validateFile(csvFile.files[0]);
-});
+// Enable CSV interactions only when the elements exist.
+// Participants do not have access to the CSV upload section.
 
-// Drag and drop
+if (csvFile && uploadZone && fileStatus) {
 
-uploadZone.addEventListener("dragover", (event) => {
-    event.preventDefault();
-    uploadZone.classList.add("dragover");
-});
+    csvFile.addEventListener("change", () => {
+        validateFile(csvFile.files[0]);
+    });
 
-uploadZone.addEventListener("dragleave", () => {
-    uploadZone.classList.remove("dragover");
-});
+    // Drag and drop
 
-uploadZone.addEventListener("drop", (event) => {
-    event.preventDefault();
-    uploadZone.classList.remove("dragover");
+    uploadZone.addEventListener("dragover", (event) => {
+        event.preventDefault();
+        uploadZone.classList.add("dragover");
+    });
 
-    const file = event.dataTransfer.files[0];
+    uploadZone.addEventListener("dragleave", () => {
+        uploadZone.classList.remove("dragover");
+    });
 
-    if (validateFile(file)) {
-        const transfer = new DataTransfer();
-        transfer.items.add(file);
-        csvFile.files = transfer.files;
+    uploadZone.addEventListener("drop", (event) => {
+        event.preventDefault();
+        uploadZone.classList.remove("dragover");
+
+        const file = event.dataTransfer.files[0];
+
+        if (validateFile(file)) {
+            const transfer = new DataTransfer();
+            transfer.items.add(file);
+            csvFile.files = transfer.files;
+        }
+    });
+
+}
+
+// Load actual dashboard statistics
+
+async function loadDashboardStats() {
+    const fields = {
+        participantCount: "participants",
+        certificateCount: "certificates",
+        emailCount: "emails_sent",
+        pendingCount: "pending_delivery"
+    };
+
+    try {
+        const response = await fetch("/api/dashboard/stats", {
+            cache: "no-store"
+        });
+
+        if (response.status === 401) {
+            window.location.href = "/login";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to load dashboard statistics.");
+        }
+
+        const data = await response.json();
+
+        for (const [elementId, dataKey] of Object.entries(fields)) {
+            document.getElementById(elementId).textContent =
+                data[dataKey];
+        }
+
+    } catch (error) {
+        console.error("Dashboard statistics error:", error);
+
+        for (const elementId of Object.keys(fields)) {
+            document.getElementById(elementId).textContent = "--";
+        }
     }
-});
+}
+
+loadDashboardStats();

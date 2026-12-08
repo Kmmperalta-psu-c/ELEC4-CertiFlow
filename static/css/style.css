@@ -449,3 +449,399 @@ input:focus-visible {
         transition: none !important;
     }
 }
+.user-profile {
+    margin-bottom: 15px;
+}
+
+.user-profile strong {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.user-profile p {
+    color: #c5a36a;
+    font-size: 12px;
+    margin: 4px 0;
+}
+
+.logout-button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    background: transparent;
+    border: 1px solid #c5a36a;
+    color: #c5a36a;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.logout-button:hover {
+    background: #c5a36a;
+    color: #142a36;
+}
+
+/* SEMINAR MANAGEMENT */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+/* Buttons */
+
+.primary-button,
+.secondary-button {
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.primary-button {
+    background: var(--teal);
+    color: white;
+    border: 1px solid var(--teal);
+}
+
+.primary-button:hover {
+    background: #315a5e;
+}
+
+.secondary-button {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.secondary-button:hover {
+    background: var(--background);
+}
+
+/* Search field */
+
+.search-input {
+    width: 100%;
+    max-width: 350px;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.search-input:focus {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+}
+
+/* Seminar table */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.data-table th {
+    background: var(--background);
+    color: var(--muted);
+    padding: 14px 16px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 15px 16px;
+    border-top: 1px solid var(--border);
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.data-table tbody tr:hover {
+    background: var(--background);
+}
+
+/* Seminar status */
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-badge.upcoming {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-badge.completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-badge.cancelled {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Table action buttons */
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.edit-button,
+.delete-button {
+    padding: 7px 12px;
+    border-radius: 6px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.edit-button {
+    color: #416f73;
+    border: 1px solid #416f73;
+}
+
+.edit-button:hover {
+    background: #416f73;
+    color: white;
+}
+
+.delete-button {
+    color: #b91c1c;
+    border: 1px solid #b91c1c;
+}
+
+.delete-button:hover {
+    background: #b91c1c;
+    color: white;
+}
+
+body.dark .edit-button {
+    color: #9ed2d5;
+    border-color: #9ed2d5;
+}
+
+body.dark .delete-button {
+    color: #fca5a5;
+    border-color: #fca5a5;
+}
+
+/* Add and Edit Seminar Modal */
+
+.form-modal {
+    width: min(520px, 92vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 28px;
+    box-shadow: 0 20px 60px #0004;
+}
+
+.form-modal::backdrop {
+    background: #142a3699;
+    backdrop-filter: blur(3px);
+}
+
+.form-modal h2 {
+    margin-bottom: 22px;
+    font-size: 24px;
+}
+
+.form-modal label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-modal input:not([type="hidden"]),
+.form-modal textarea,
+.form-modal select {
+    width: 100%;
+    padding: 11px 13px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.form-modal textarea {
+    resize: vertical;
+}
+
+.form-modal input:focus,
+.form-modal textarea:focus,
+.form-modal select:focus {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Feedback messages */
+
+#seminarMessage,
+#seminarFormMessage {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+#seminarMessage.error,
+#seminarFormMessage.error {
+    color: #b91c1c;
+}
+
+#seminarMessage.success {
+    color: #15803d;
+}
+
+body.dark #seminarMessage.error,
+body.dark #seminarFormMessage.error {
+    color: #fca5a5;
+}
+
+body.dark #seminarMessage.success {
+    color: #86efac;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+    .section-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .section-heading .primary-button {
+        width: 100%;
+    }
+
+    .search-input {
+        max-width: 100%;
+    }
+
+    .data-table {
+        min-width: 650px;
+    }
+
+    .form-modal {
+        padding: 20px;
+    }
+
+    .modal-actions button {
+        flex: 1;
+    }
+}
+
+/* PARTICIPANT MANAGEMENT */
+
+#participantManagement .data-table {
+    min-width: 850px;
+}
+
+#participantManagement .data-table td {
+    vertical-align: middle;
+}
+
+/* Attendance status */
+
+.status-badge.attended {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-badge.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-badge.absent {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Participant feedback messages */
+
+#participantMessage,
+#participantFormMessage {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+#participantMessage.error,
+#participantFormMessage.error {
+    color: #b91c1c;
+}
+
+#participantMessage.success {
+    color: #15803d;
+}
+
+body.dark #participantMessage.error,
+body.dark #participantFormMessage.error {
+    color: #fca5a5;
+}
+
+body.dark #participantMessage.success {
+    color: #86efac;
+}
+
+/* Disabled buttons */
+
+#participantManagement button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+
+    #participantManagement .table-wrapper {
+        overflow-x: auto;
+    }
+
+    #participantManagement .search-input {
+        max-width: 100%;
+    }
+
+}

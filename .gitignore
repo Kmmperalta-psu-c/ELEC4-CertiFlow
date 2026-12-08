@@ -10,3 +10,6 @@ data/raw/*
 !data/raw/sample_participants.csv
 data/processed/*
 !data/processed/.gitkeep
+# Generated certificates and uploaded files
+data/generated/
+data/uploads/

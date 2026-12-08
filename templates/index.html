@@ -12,12 +12,16 @@
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
+
+    <!-- SIDEBAR -->
 
     <aside class="sidebar" id="sidebar">
 
         <div class="brand">
             <div class="brand-icon">C</div>
+
             <div>
                 <h2>CertiFlow</h2>
                 <small>Certificate Automation</small>
@@ -27,6 +31,7 @@
         <p class="nav-label">WORKSPACE</p>
 
         <nav>
+
             <a class="nav-link active" href="#dashboard">
                 Dashboard
             </a>
@@ -38,17 +43,25 @@
             </a>
 
             <a class="nav-link" href="#participantManagement">
-    Participants
-</a>
+                Participants
+            </a>
 
-<a class="nav-link" href="#participants">
-    CSV Import
- </a>
+            <a class="nav-link" href="#participants">
+                CSV Import
+            </a>
+
+            <a class="nav-link" href="#pipeline">
+                Pipeline Monitoring
+            </a>
 
             {% endif %}
 
             <a class="nav-link" href="#certificates">
                 Certificates
+            </a>
+
+            <a class="nav-link" href="#verification">
+                Verification
             </a>
 
             {% if g.user['role'] in ['admin', 'organizer'] %}
@@ -58,24 +71,31 @@
             </a>
 
             {% endif %}
+
         </nav>
 
         <p class="nav-label">SYSTEM</p>
 
         <nav>
+
             <a class="nav-link" href="{{ url_for('health') }}">
                 API Status
             </a>
+
         </nav>
 
         <div class="sidebar-footer">
 
             <div class="user-profile">
+
                 <strong>{{ g.user['full_name'] }}</strong>
+
                 <p>{{ g.user['role'] | title }}</p>
+
             </div>
 
-            <form method="POST" action="{{ url_for('auth.logout') }}">
+            <form method="POST"
+                  action="{{ url_for('auth.logout') }}">
 
                 <input type="hidden"
                        name="csrf_token"
@@ -93,30 +113,42 @@
 
     </aside>
 
+    <!-- MAIN WORKSPACE -->
+
     <main class="workspace" id="dashboard">
+
+        <!-- TOPBAR -->
 
         <header class="topbar">
 
             <div class="topbar-left">
 
-                <button id="menuButton" class="icon-button"
+                <button id="menuButton"
+                        class="icon-button"
                         aria-label="Toggle navigation"
                         aria-expanded="false">
+
                     &#9776;
+
                 </button>
 
                 <span>Workspace / Dashboard</span>
 
             </div>
 
-            <button id="themeButton" class="icon-button"
+            <button id="themeButton"
+                    class="icon-button"
                     aria-label="Toggle dark mode">
+
                 &#9789;
+
             </button>
 
         </header>
 
         <div class="content">
+
+            <!-- WELCOME SECTION -->
 
             <section class="welcome">
 
@@ -127,12 +159,22 @@
                 <h1>Welcome to CertiFlow</h1>
 
                 {% if g.user['role'] == 'participant' %}
-                <p>View your seminar and certificate records.</p>
+
+                <p>
+                    View your seminar and certificate records.
+                </p>
+
                 {% else %}
-                <p>Manage, generate and deliver seminar certificates.</p>
+
+                <p>
+                    Manage, generate and deliver seminar certificates.
+                </p>
+
                 {% endif %}
 
             </section>
+
+            <!-- HERO SECTION -->
 
             <section class="hero">
 
@@ -157,41 +199,63 @@
                 <div class="certificate-preview">
 
                     <small>CERTIFLOW</small>
+
                     <h2>CERTIFICATE</h2>
+
                     <small>OF PARTICIPATION</small>
+
                     <h3>Participant Name</h3>
+
                     <p>Seminar Certificate Preview</p>
 
                 </div>
 
             </section>
 
+            <!-- DASHBOARD STATISTICS -->
+
             <p class="section-label">WORKSPACE OVERVIEW</p>
 
             <section class="stats">
 
                 <article class="stat-card">
+
                     <p>Total Participants</p>
+
                     <h2 id="participantCount">--</h2>
+
                     <small>Based on accessible records</small>
+
                 </article>
 
                 <article class="stat-card">
+
                     <p>Certificates Generated</p>
+
                     <h2 id="certificateCount">--</h2>
+
                     <small>Based on accessible records</small>
+
                 </article>
 
                 <article class="stat-card">
+
                     <p>Emails Sent</p>
+
                     <h2 id="emailCount">--</h2>
+
                     <small>Based on delivery records</small>
+
                 </article>
 
                 <article class="stat-card">
+
                     <p>Pending Delivery</p>
+
                     <h2 id="pendingCount">--</h2>
+
                     <small>Based on delivery records</small>
+
                 </article>
 
             </section>
@@ -205,11 +269,13 @@
                 <div class="section-heading">
 
                     <div>
+
                         <h2>Seminar Management</h2>
 
                         <p>
                             Create and manage your seminar records.
                         </p>
+
                     </div>
 
                     <button type="button"
@@ -264,9 +330,10 @@
 
                 </div>
 
-                <!-- ADD AND EDIT SEMINAR MODAL -->
+                <!-- SEMINAR MODAL -->
 
-                <dialog id="seminarModal" class="form-modal"
+                <dialog id="seminarModal"
+                        class="form-modal"
                         aria-labelledby="seminarModalTitle">
 
                     <form id="seminarForm">
@@ -356,172 +423,211 @@
 
             </section>
 
-            <!-- PARTICIPANT IMPORT -->
+            <!-- PARTICIPANT MANAGEMENT -->
 
-<!-- PARTICIPANT MANAGEMENT -->
+            <section class="panel" id="participantManagement">
 
-<section class="panel" id="participantManagement">
+                <div class="section-heading">
 
-    <div class="section-heading">
+                    <div>
 
-        <div>
-            <h2>Participant Management</h2>
-            <p>Manage seminar participants and attendance records.</p>
-        </div>
+                        <h2>Participant Management</h2>
 
-        <button type="button"
-                class="primary-button"
-                id="addParticipantButton">
+                        <p>
+                            Manage seminar participants
+                            and attendance records.
+                        </p>
 
-            + Add Participant
+                    </div>
 
-        </button>
+                    <button type="button"
+                            class="primary-button"
+                            id="addParticipantButton">
 
-    </div>
+                        + Add Participant
 
-    <input type="hidden"
-           id="participantCsrfToken"
-           value="{{ get_csrf_token() }}">
+                    </button>
 
-    <input type="search"
-           id="participantSearch"
-           class="search-input"
-           placeholder="Search participants..."
-           aria-label="Search participants">
+                </div>
 
-    <p id="participantMessage" role="status"></p>
+                <input type="hidden"
+                       id="participantCsrfToken"
+                       value="{{ get_csrf_token() }}">
 
-    <div class="table-wrapper">
+                <input type="search"
+                       id="participantSearch"
+                       class="search-input"
+                       placeholder="Search participants..."
+                       aria-label="Search participants">
 
-        <table class="data-table">
+                <p id="participantMessage" role="status"></p>
 
-            <thead>
-                <tr>
-                    <th>Full Name</th>
-                    <th>Email</th>
-                    <th>Organization</th>
-                    <th>Seminar</th>
-                    <th>Attendance</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
+                <div class="table-wrapper">
 
-            <tbody id="participantTableBody">
+                    <table class="data-table">
 
-                <tr>
-                    <td colspan="6">
-                        Loading participants...
-                    </td>
-                </tr>
+                        <thead>
 
-            </tbody>
+                            <tr>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Organization</th>
+                                <th>Seminar</th>
+                                <th>Attendance</th>
+                                <th>Actions</th>
+                            </tr>
 
-        </table>
+                        </thead>
 
-    </div>
+                        <tbody id="participantTableBody">
 
-    <!-- ADD AND EDIT PARTICIPANT MODAL -->
+                            <tr>
+                                <td colspan="6">
+                                    Loading participants...
+                                </td>
+                            </tr>
 
-    <dialog id="participantModal"
-            class="form-modal"
-            aria-labelledby="participantModalTitle">
+                        </tbody>
 
-        <form id="participantForm">
+                    </table>
 
-            <h2 id="participantModalTitle">
-                Add Participant
-            </h2>
+                </div>
 
-            <input type="hidden" id="participantId">
+                <!-- PARTICIPANT MODAL -->
 
-            <label for="participantSeminar">
-                Seminar
-            </label>
+                <dialog id="participantModal"
+                        class="form-modal"
+                        aria-labelledby="participantModalTitle">
 
-            <select id="participantSeminar" required>
-                <option value="">Select seminar</option>
-            </select>
+                    <form id="participantForm">
 
-            <label for="participantName">
-                Full Name
-            </label>
+                        <h2 id="participantModalTitle">
+                            Add Participant
+                        </h2>
 
-            <input type="text"
-                   id="participantName"
-                   required>
+                        <input type="hidden" id="participantId">
 
-            <label for="participantEmail">
-                Email Address
-            </label>
+                        <label for="participantSeminar">
+                            Seminar
+                        </label>
 
-            <input type="email"
-                   id="participantEmail"
-                   required>
+                        <select id="participantSeminar" required>
 
-            <label for="participantOrganization">
-                Organization
-            </label>
+                            <option value="">
+                                Select seminar
+                            </option>
 
-            <input type="text"
-                   id="participantOrganization">
+                        </select>
 
-            <label for="participantAttendance">
-                Attendance Status
-            </label>
+                        <label for="participantName">
+                            Full Name
+                        </label>
 
-            <select id="participantAttendance">
+                        <input type="text"
+                               id="participantName"
+                               required>
 
-                <option value="pending">
-                    Pending
-                </option>
+                        <label for="participantEmail">
+                            Email Address
+                        </label>
 
-                <option value="attended">
-                    Attended
-                </option>
+                        <input type="email"
+                               id="participantEmail"
+                               required>
 
-                <option value="absent">
-                    Absent
-                </option>
+                        <label for="participantOrganization">
+                            Organization
+                        </label>
 
-            </select>
+                        <input type="text"
+                               id="participantOrganization">
 
-            <p id="participantFormMessage"
-               role="alert"></p>
+                        <label for="participantAttendance">
+                            Attendance Status
+                        </label>
 
-            <div class="modal-actions">
+                        <select id="participantAttendance">
 
-                <button type="button"
-                        class="secondary-button"
-                        id="cancelParticipantButton">
+                            <option value="pending">
+                                Pending
+                            </option>
 
-                    Cancel
+                            <option value="attended">
+                                Attended
+                            </option>
 
-                </button>
+                            <option value="absent">
+                                Absent
+                            </option>
 
-                <button type="submit"
-                        class="primary-button">
+                        </select>
 
-                    Save Participant
+                        <p id="participantFormMessage"
+                           role="alert"></p>
 
-                </button>
+                        <div class="modal-actions">
 
-            </div>
+                            <button type="button"
+                                    class="secondary-button"
+                                    id="cancelParticipantButton">
 
-        </form>
+                                Cancel
 
-    </dialog>
+                            </button>
 
-</section>
+                            <button type="submit"
+                                    class="primary-button">
 
+                                Save Participant
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </dialog>
+
+            </section>
+
+            <!-- CSV IMPORT AND PIPELINE -->
 
             <section class="panel" id="participants">
 
-                <h2>Import Participants</h2>
+                <div class="section-heading">
 
-                <p>
-                    Select a CSV file containing seminar
-                    participant records.
-                </p>
+                    <div>
+
+                        <h2>Import Participants</h2>
+
+                        <p>
+                            Upload a CSV file and process
+                            seminar participant records.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <input type="hidden"
+                       id="pipelineCsrfToken"
+                       value="{{ get_csrf_token() }}">
+
+                <div class="pipeline-field">
+
+                    <label for="pipelineSeminar">
+                        Select Seminar
+                    </label>
+
+                    <select id="pipelineSeminar" required>
+
+                        <option value="">
+                            Select a seminar
+                        </option>
+
+                    </select>
+
+                </div>
 
                 <div class="upload-zone" id="uploadZone">
 
@@ -544,31 +650,351 @@
 
                 </div>
 
+                <div class="pipeline-actions">
+
+                    <button type="button"
+                            id="runPipelineButton"
+                            class="primary-button">
+
+                        Run Pipeline
+
+                    </button>
+
+                </div>
+
+                <p id="pipelineMessage"
+                   role="status"
+                   aria-live="polite"></p>
+
+                <!-- PIPELINE RESULTS -->
+
+                <div id="pipelineResult" hidden>
+
+                    <h3>Processing Results</h3>
+
+                    <div class="pipeline-result-grid">
+
+                        <article class="stat-card">
+
+                            <p>Total Records</p>
+
+                            <h2 id="pipelineTotal">0</h2>
+
+                        </article>
+
+                        <article class="stat-card">
+
+                            <p>Valid Records</p>
+
+                            <h2 id="pipelineValid">0</h2>
+
+                        </article>
+
+                        <article class="stat-card">
+
+                            <p>Invalid Records</p>
+
+                            <h2 id="pipelineInvalid">0</h2>
+
+                        </article>
+
+                        <article class="stat-card">
+
+                            <p>Duplicates Removed</p>
+
+                            <h2 id="pipelineDuplicates">0</h2>
+
+                        </article>
+
+                        <article class="stat-card">
+
+                            <p>Certificates Generated</p>
+
+                            <h2 id="pipelineGenerated">0</h2>
+
+                        </article>
+
+                        <article class="stat-card">
+
+                            <p>Skipped Records</p>
+
+                            <h2 id="pipelineSkipped">0</h2>
+
+                        </article>
+
+                    </div>
+
+                    <div id="pipelineDetails"></div>
+
+                </div>
+
+            </section>
+
+            <!-- PIPELINE MONITORING -->
+
+            <section class="panel" id="pipeline">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Pipeline Monitoring</h2>
+
+                        <p>
+                            Monitor data processing stages
+                            and execution history.
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            class="secondary-button"
+                            id="refreshPipelineButton">
+
+                        Refresh
+
+                    </button>
+
+                </div>
+
+                <div class="pipeline-stages">
+
+                    <article class="pipeline-stage"
+                             data-stage="acquire">
+
+                        <small>01</small>
+
+                        <strong>Acquire</strong>
+
+                        <span>Read CSV</span>
+
+                    </article>
+
+                    <article class="pipeline-stage"
+                             data-stage="validate">
+
+                        <small>02</small>
+
+                        <strong>Validate</strong>
+
+                        <span>Check records</span>
+
+                    </article>
+
+                    <article class="pipeline-stage"
+                             data-stage="clean">
+
+                        <small>03</small>
+
+                        <strong>Clean</strong>
+
+                        <span>Normalize data</span>
+
+                    </article>
+
+                    <article class="pipeline-stage"
+                             data-stage="process">
+
+                        <small>04</small>
+
+                        <strong>Process</strong>
+
+                        <span>Generate PDFs</span>
+
+                    </article>
+
+                    <article class="pipeline-stage"
+                             data-stage="store">
+
+                        <small>05</small>
+
+                        <strong>Store</strong>
+
+                        <span>Save records</span>
+
+                    </article>
+
+                    <article class="pipeline-stage"
+                             data-stage="serve">
+
+                        <small>06</small>
+
+                        <strong>Serve</strong>
+
+                        <span>Display results</span>
+
+                    </article>
+
+                </div>
+
+                <p id="pipelineRunStatus"
+                   aria-live="polite">
+
+                    No pipeline execution selected.
+
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Run ID</th>
+                                <th>Seminar</th>
+                                <th>Source File</th>
+                                <th>Current Stage</th>
+                                <th>Total Records</th>
+                                <th>Valid</th>
+                                <th>Invalid</th>
+                                <th>Status</th>
+                                <th>Started At</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="pipelineTableBody">
+
+                            <tr>
+
+                                <td colspan="9">
+                                    Loading pipeline history...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
             </section>
 
             {% endif %}
 
-            <!-- CERTIFICATES -->
+            <!-- CERTIFICATE MANAGEMENT -->
 
             <section class="panel" id="certificates">
 
-                <h2>Certificates</h2>
+                <div class="section-heading">
 
-                {% if g.user['role'] == 'participant' %}
+                    <div>
+
+                        {% if g.user['role'] == 'participant' %}
+
+                        <h2>My Certificates</h2>
+
+                        <p>
+                            View and download your
+                            seminar certificates.
+                        </p>
+
+                        {% else %}
+
+                        <h2>Certificate Management</h2>
+
+                        <p>
+                            View and download generated
+                            seminar certificates.
+                        </p>
+
+                        {% endif %}
+
+                    </div>
+
+                    <button type="button"
+                            class="secondary-button"
+                            id="refreshCertificatesButton">
+
+                        Refresh
+
+                    </button>
+
+                </div>
+
+                <input type="search"
+                       id="certificateSearch"
+                       class="search-input"
+                       placeholder="Search certificates..."
+                       aria-label="Search certificates">
+
+                <p id="certificateMessage"
+                   role="status"></p>
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Participant</th>
+                                <th>Seminar</th>
+                                <th>Certificate ID</th>
+                                <th>Generated At</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="certificateTableBody">
+
+                            <tr>
+
+                                <td colspan="6">
+                                    Loading certificates...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- CERTIFICATE VERIFICATION -->
+
+            <section class="panel" id="verification">
+
+                <h2>Certificate Verification</h2>
 
                 <p>
-                    Your certificates will be displayed
-                    once certificate verification is available.
+                    Enter the unique certificate ID to check
+                    whether a certificate is registered.
                 </p>
 
-                {% else %}
+                <form id="verificationForm"
+                      class="verification-form">
 
-                <p>
-                    Batch PDF generation will be connected
-                    to the processing pipeline.
-                </p>
+                    <input type="text"
+                           id="verificationCode"
+                           class="search-input"
+                           placeholder="Enter certificate ID"
+                           aria-label="Certificate ID"
+                           required>
 
-                {% endif %}
+                    <button type="submit"
+                            class="primary-button">
+
+                        Verify Certificate
+
+                    </button>
+
+                </form>
+
+                <p id="verificationResult"
+                   role="status"
+                   aria-live="polite"></p>
 
             </section>
 
@@ -589,29 +1015,29 @@
 
             {% endif %}
 
+            <!-- FOOTER -->
+
             <footer>
+
                 CertiFlow &copy; 2026 | ELEC4 Python | CS-20
+
             </footer>
 
         </div>
 
     </main>
 
-    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <!-- JAVASCRIPT FILES -->
 
-</body>
-</html>
-    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
-
-    <script src="{{ url_for('static', filename='js/seminars.js') }}"></script>
-
-</body>
-</html>
     <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 
     <script src="{{ url_for('static', filename='js/seminars.js') }}"></script>
 
     <script src="{{ url_for('static', filename='js/participants.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/pipeline.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/certificates.js') }}"></script>
 
 </body>
 </html>

@@ -845,3 +845,259 @@ body.dark #participantMessage.success {
     }
 
 }
+
+/* CSV PIPELINE AND CERTIFICATE MANAGEMENT */
+
+.pipeline-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.pipeline-field label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pipeline-field select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.pipeline-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.pipeline-result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 15px;
+}
+
+#pipelineResult {
+    margin-top: 24px;
+}
+
+#pipelineResult[hidden] {
+    display: none;
+}
+
+#pipelineDetails {
+    margin-top: 20px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+#pipelineDetails ul {
+    padding-left: 20px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+#pipelineDetails li {
+    margin-bottom: 6px;
+}
+
+/* Six pipeline stages */
+
+.pipeline-stages {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.pipeline-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 12px;
+    border: 1px solid var(--border);
+    background: var(--background);
+    border-radius: 10px;
+}
+
+.pipeline-stage small {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.pipeline-stage strong {
+    font-size: 14px;
+}
+
+.pipeline-stage span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.pipeline-stage.completed {
+    border-color: #86efac;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.pipeline-stage.running {
+    border-color: #93c5fd;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.pipeline-stage.failed {
+    border-color: #fca5a5;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+body.dark .pipeline-stage.completed {
+    background: #143522;
+    color: #86efac;
+}
+
+body.dark .pipeline-stage.running {
+    background: #172c48;
+    color: #93c5fd;
+}
+
+body.dark .pipeline-stage.failed {
+    background: #422020;
+    color: #fca5a5;
+}
+
+#pipelineRunStatus {
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+#pipeline .data-table,
+#certificates .data-table {
+    min-width: 850px;
+}
+
+/* Certificate status */
+
+.status-badge.generated {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-badge.revoked,
+.status-badge.failed {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.status-badge.running {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* Download button */
+
+.download-button {
+    display: inline-block;
+    padding: 8px 12px;
+    background: var(--teal);
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.download-button:hover {
+    background: #315a5e;
+}
+
+/* Verification */
+
+.verification-form {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.verification-form .search-input {
+    flex: 1;
+    max-width: 100%;
+    margin-bottom: 0;
+}
+
+#pipelineMessage,
+#certificateMessage,
+#verificationResult {
+    font-size: 13px;
+    margin-top: 14px;
+    overflow-wrap: anywhere;
+}
+
+#pipelineMessage.success,
+#certificateMessage.success,
+#verificationResult.success {
+    color: #15803d;
+}
+
+#pipelineMessage.error,
+#certificateMessage.error,
+#verificationResult.error {
+    color: #b91c1c;
+}
+
+body.dark #pipelineMessage.success,
+body.dark #certificateMessage.success,
+body.dark #verificationResult.success {
+    color: #86efac;
+}
+
+body.dark #pipelineMessage.error,
+body.dark #certificateMessage.error,
+body.dark #verificationResult.error {
+    color: #fca5a5;
+}
+
+#runPipelineButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+    .pipeline-stages {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .pipeline-stages,
+    .pipeline-result-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .verification-form {
+        flex-direction: column;
+    }
+
+    .pipeline-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .pipeline-result-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CertiFlow | System Architecture</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/architecture.css') }}">
+
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <a href="{{ url_for('home') }}"
+           class="brand">
+
+            <span class="brand-icon">C</span>
+
+            <div>
+                <strong>CertiFlow</strong>
+                <small>Certificate Automation</small>
+            </div>
+
+        </a>
+
+        <div class="header-actions">
+
+            <button id="themeButton"
+                    class="theme-button"
+                    aria-label="Toggle dark mode">
+
+                &#9789;
+
+            </button>
+
+            <a href="{{ url_for('home') }}"
+               class="back-button">
+
+                Back to Dashboard
+
+            </a>
+
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section class="intro">
+
+            <p class="eyebrow">
+                TECHNICAL DOCUMENTATION · CS-20
+            </p>
+
+            <h1>How CertiFlow works.</h1>
+
+            <p>
+                A Python-based seminar certificate generator
+                and mail-merge automation system that simplifies
+                participant management, certificate generation,
+                verification and email preparation.
+            </p>
+
+        </section>
+
+        <!-- IMPLEMENTATION STATUS -->
+
+        <section class="panel">
+
+            <h2>Implementation Status</h2>
+
+            <div class="legend">
+
+                <div>
+                    <span class="dot implemented"></span>
+                    Implemented
+                </div>
+
+                <div>
+                    <span class="dot preview"></span>
+                    Preview verified
+                </div>
+
+                <div>
+                    <span class="dot planned"></span>
+                    Planned
+                </div>
+
+            </div>
+
+            <p class="muted">
+
+                The local application is operational.
+                Email preview generation has been verified.
+                Live SMTP delivery and cloud deployment
+                remain unverified.
+
+            </p>
+
+        </section>
+
+        <!-- SYSTEM ARCHITECTURE -->
+
+        <section class="panel">
+
+            <p class="eyebrow">01 / SYSTEM DESIGN</p>
+
+            <h2>System Architecture</h2>
+
+            <p class="muted">
+
+                The application follows a layered architecture
+                connecting the user interface, Python backend,
+                database and supporting services.
+
+            </p>
+
+            <div class="architecture-diagram">
+
+                <div class="diagram-row">
+
+                    <div class="diagram-node user-node">
+                        Admin
+                    </div>
+
+                    <div class="diagram-node user-node">
+                        Organizer
+                    </div>
+
+                    <div class="diagram-node user-node">
+                        Participant
+                    </div>
+
+                </div>
+
+                <div class="connector">&#8595;</div>
+
+                <div class="diagram-node wide-node">
+
+                    <strong>Frontend Interface</strong>
+
+                    <small>
+                        HTML · CSS · JavaScript · Jinja2
+                    </small>
+
+                </div>
+
+                <div class="connector">&#8597;</div>
+
+                <div class="diagram-node backend-node">
+
+                    <strong>Python Flask Backend</strong>
+
+                    <small>
+                        Authentication · REST API · Business Logic
+                    </small>
+
+                    <small>
+                        Role-Based Access · CSRF Protection
+                    </small>
+
+                </div>
+
+                <div class="connector">&#8597;</div>
+
+                <div class="diagram-row service-row">
+
+                    <div class="diagram-node service-node">
+
+                        <strong>SQLite Database</strong>
+
+                        <small>
+                            Users, Seminars, Participants,
+                            Certificates and Logs
+                        </small>
+
+                    </div>
+
+                    <div class="diagram-node service-node">
+
+                        <strong>Data Pipeline</strong>
+
+                        <small>
+                            CSV Processing and Validation
+                        </small>
+
+                    </div>
+
+                    <div class="diagram-node service-node">
+
+                        <strong>Email Service</strong>
+
+                        <small>
+                            Mail Merge, Preview and SMTP
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div class="connector">&#8595;</div>
+
+                <div class="diagram-row">
+
+                    <div class="diagram-node output-node">
+
+                        <strong>PDF Certificates</strong>
+
+                        <small>
+                            ReportLab and Pillow
+                        </small>
+
+                    </div>
+
+                    <div class="diagram-node output-node">
+
+                        <strong>External QR API</strong>
+
+                        <small>
+                            goQR with Local Fallback
+                        </small>
+
+                    </div>
+
+                    <div class="diagram-node output-node">
+
+                        <strong>Email Previews</strong>
+
+                        <small>
+                            Personalized EML Files
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TECHNOLOGY STACK -->
+
+        <section class="panel">
+
+            <p class="eyebrow">02 / TECHNOLOGIES</p>
+
+            <h2>Technology Stack</h2>
+
+            <div class="component-grid">
+
+                {% for component in components %}
+
+                <article class="component-card">
+
+                    <span class="component-status
+                        {% if component.status == 'Implemented' %}
+                            status-implemented
+                        {% elif component.status == 'Planned' %}
+                            status-planned
+                        {% else %}
+                            status-preview
+                        {% endif %}">
+
+                        {{ component.status }}
+
+                    </span>
+
+                    <h3>{{ component.name }}</h3>
+
+                    <strong>
+                        {{ component.technology }}
+                    </strong>
+
+                    <p>
+                        {{ component.description }}
+                    </p>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- DATA PROCESSING PIPELINE -->
+
+        <section class="panel">
+
+            <p class="eyebrow">03 / DATA PROCESSING</p>
+
+            <h2>Six-Stage Data Pipeline</h2>
+
+            <p class="muted">
+
+                Participant records pass through six
+                independently implemented processing modules.
+
+            </p>
+
+            <div class="pipeline-grid">
+
+                <article class="stage-card">
+
+                    <span>01</span>
+                    <h3>Acquire</h3>
+                    <code>acquire.py</code>
+
+                    <p>
+                        Reads participant information
+                        from uploaded CSV files.
+                    </p>
+
+                </article>
+
+                <article class="stage-card">
+
+                    <span>02</span>
+                    <h3>Validate</h3>
+                    <code>validate.py</code>
+
+                    <p>
+                        Checks required fields, email
+                        addresses and invalid records.
+                    </p>
+
+                </article>
+
+                <article class="stage-card">
+
+                    <span>03</span>
+                    <h3>Clean</h3>
+                    <code>clean.py</code>
+
+                    <p>
+                        Normalizes participant data
+                        and removes duplicate entries.
+                    </p>
+
+                </article>
+
+                <article class="stage-card">
+
+                    <span>04</span>
+                    <h3>Process</h3>
+                    <code>process.py</code>
+
+                    <p>
+                        Generates personalized PDF
+                        certificates for eligible participants.
+                    </p>
+
+                </article>
+
+                <article class="stage-card">
+
+                    <span>05</span>
+                    <h3>Store</h3>
+                    <code>store.py</code>
+
+                    <p>
+                        Persists certificate information
+                        and associated participant records.
+                    </p>
+
+                </article>
+
+                <article class="stage-card">
+
+                    <span>06</span>
+                    <h3>Serve</h3>
+                    <code>serve.py</code>
+
+                    <p>
+                        Returns processing results for
+                        dashboard display and monitoring.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- DATABASE DESIGN -->
+
+        <section class="panel">
+
+            <p class="eyebrow">04 / DATA STORAGE</p>
+
+            <h2>Database Structure</h2>
+
+            <div class="database-grid">
+
+                <article class="database-card">
+
+                    <h3>users</h3>
+
+                    <p>
+                        Account information, password hashes,
+                        roles and activation status.
+                    </p>
+
+                </article>
+
+                <article class="database-card">
+
+                    <h3>seminars</h3>
+
+                    <p>
+                        Seminar title, venue, date,
+                        organizer and status.
+                    </p>
+
+                </article>
+
+                <article class="database-card">
+
+                    <h3>participants</h3>
+
+                    <p>
+                        Participant details, seminar
+                        registration and attendance.
+                    </p>
+
+                </article>
+
+                <article class="database-card">
+
+                    <h3>certificates</h3>
+
+                    <p>
+                        Unique certificate identifiers,
+                        PDF paths and certificate status.
+                    </p>
+
+                </article>
+
+                <article class="database-card">
+
+                    <h3>email_logs</h3>
+
+                    <p>
+                        Recipient information, delivery
+                        status and processing history.
+                    </p>
+
+                </article>
+
+                <article class="database-card">
+
+                    <h3>pipeline_runs</h3>
+
+                    <p>
+                        Processing stages, record counts
+                        and pipeline execution status.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- PROGRAMMING CONCEPTS -->
+
+        <section class="panel">
+
+            <p class="eyebrow">05 / PYTHON CONCEPTS</p>
+
+            <h2>Programming Concepts Applied</h2>
+
+            <div class="concept-grid">
+
+                <article class="component-card">
+
+                    <h3>Object-Oriented Programming</h3>
+
+                    <p>
+                        Certificate generation is organized
+                        using classes and reusable methods.
+                    </p>
+
+                </article>
+
+                <article class="component-card">
+
+                    <h3>Inheritance</h3>
+
+                    <p>
+                        PDFCertificateGenerator extends
+                        the CertificateGenerator base class.
+                    </p>
+
+                </article>
+
+                <article class="component-card">
+
+                    <h3>Polymorphism</h3>
+
+                    <p>
+                        Certificate processing uses a
+                        shared generator interface.
+                    </p>
+
+                </article>
+
+                <article class="component-card">
+
+                    <h3>Recursion</h3>
+
+                    <p>
+                        Certificate batches are recursively
+                        divided into smaller groups until
+                        individual records are processed.
+                    </p>
+
+                </article>
+
+                <article class="component-card">
+
+                    <h3>Exception Handling</h3>
+
+                    <p>
+                        Handles invalid files, failed API
+                        requests and email processing errors.
+                    </p>
+
+                </article>
+
+                <article class="component-card">
+
+                    <h3>Modular Programming</h3>
+
+                    <p>
+                        Separates routes, services, database
+                        operations and processing stages.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- EXTERNAL SERVICES -->
+
+        <section class="panel">
+
+            <p class="eyebrow">06 / INTEGRATIONS</p>
+
+            <h2>External Services and Automation</h2>
+
+            <div class="concept-grid">
+
+                <article class="component-card">
+
+                    <span class="component-status status-implemented">
+                        Implemented
+                    </span>
+
+                    <h3>goQR API</h3>
+
+                    <p>
+                        Generates QR images using unique
+                        certificate codes. The application
+                        uses a local QR generator when the
+                        external API is unavailable.
+                    </p>
+
+                </article>
+
+                <article class="component-card">
+
+                    <span class="component-status status-preview">
+                        Preview verified
+                    </span>
+
+                    <h3>Email and Mail Merge</h3>
+
+                    <p>
+                        Creates personalized messages
+                        with individual PDF attachments.
+                        Preview mode saves EML files without
+                        sending actual emails.
+                    </p>
+
+                </article>
+
+                <article class="component-card">
+
+                    <span class="component-status status-planned">
+                        Planned
+                    </span>
+
+                    <h3>Render Deployment</h3>
+
+                    <p>
+                        The application is intended to be
+                        deployed using Gunicorn on Render.
+                        Online deployment verification
+                        is still pending.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- TESTING -->
+
+        <section class="panel">
+
+            <p class="eyebrow">07 / QUALITY ASSURANCE</p>
+
+            <h2>Testing and Verification</h2>
+
+            <div class="testing-grid">
+
+                <article class="testing-card">
+
+                    <strong>58/58</strong>
+
+                    <span>Baseline automated tests</span>
+
+                </article>
+
+                <article class="testing-card">
+
+                    <strong>20</strong>
+
+                    <span>Generated demo certificates</span>
+
+                </article>
+
+                <article class="testing-card">
+
+                    <strong>20</strong>
+
+                    <span>Verified email previews</span>
+
+                </article>
+
+            </div>
+
+            <p class="muted">
+
+                Baseline results recorded during local
+                development on December 12, 2026.
+                These figures are a documentation snapshot,
+                not live database statistics.
+
+            </p>
+
+        </section>
+
+        <!-- PROJECT CONTRIBUTORS -->
+
+        <section class="panel">
+
+            <p class="eyebrow">08 / DEVELOPMENT TEAM</p>
+
+            <h2>Project Contributors</h2>
+
+            <div class="team-grid">
+
+                <article class="team-card">
+
+                    <div class="avatar">KP</div>
+
+                    <h3>Kristine Mae Peralta</h3>
+
+                    <p>Project Leader</p>
+
+                    <small>UI and Email Automation</small>
+
+                </article>
+
+                <article class="team-card">
+
+                    <div class="avatar">MS</div>
+
+                    <h3>Mica Danielle Soriano</h3>
+
+                    <p>Developer</p>
+
+                    <small>Backend and REST API</small>
+
+                </article>
+
+                <article class="team-card">
+
+                    <div class="avatar">MP</div>
+
+                    <h3>Maricris Panuyas</h3>
+
+                    <p>Developer</p>
+
+                    <small>Certificate and Data Pipeline</small>
+
+                </article>
+
+                <article class="team-card">
+
+                    <div class="avatar">MP</div>
+
+                    <h3>Mary Rose Purugganan</h3>
+
+                    <p>Developer</p>
+
+                    <small>System Architecture and Testing</small>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <footer>
+
+            CertiFlow &copy; 2026 |
+            ELEC4 Python | CS-20
+
+        </footer>
+
+    </main>
+
+    <script>
+
+        const themeButton =
+            document.getElementById("themeButton");
+
+        function applyTheme(theme) {
+
+            document.body.classList.toggle(
+                "dark-mode",
+                theme === "dark"
+            );
+
+            themeButton.textContent =
+                theme === "dark"
+                    ? "\u2600"
+                    : "\u263D";
+
+        }
+
+        applyTheme(
+            localStorage.getItem("certiflow-architecture-theme")
+            || "light"
+        );
+
+        themeButton.addEventListener("click", () => {
+
+            const dark =
+                document.body.classList.contains("dark-mode");
+
+            const nextTheme =
+                dark ? "light" : "dark";
+
+            localStorage.setItem(
+                "certiflow-architecture-theme",
+                nextTheme
+            );
+
+            applyTheme(nextTheme);
+
+        });
+
+    </script>
+
+</body>
+
+</html>

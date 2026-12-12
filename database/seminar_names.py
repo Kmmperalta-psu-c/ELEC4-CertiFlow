@@ -1,0 +1,22 @@
+SEMINAR_NAMES = [
+    "Python Programming and Automation Seminar",
+    "Web Development Fundamentals Seminar",
+    "Cybersecurity Awareness Seminar",
+    "Artificial Intelligence and Machine Learning Seminar",
+    "Database Management and SQL Seminar",
+    "Cloud Computing Technologies Seminar",
+    "Mobile Application Development Seminar",
+    "Networking and System Administration Seminar",
+    "UI/UX Design Fundamentals Seminar",
+    "Software Engineering Practices Seminar",
+    "Data Analytics and Visualization Seminar",
+    "Digital Forensics and Information Security Seminar",
+    "Internet of Things (IoT) Seminar",
+    "Git and GitHub Version Control Seminar",
+    "API Development and Integration Seminar",
+    "IT Project Management Seminar",
+    "Emerging Technologies and Digital Innovation Seminar",
+    "Data Privacy and Protection Seminar",
+    "Software Testing and Quality Assurance Seminar",
+    "Technology Entrepreneurship Seminar"
+]

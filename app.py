@@ -7,6 +7,7 @@ from routes.participants import participants_bp
 from routes.certificates import certificates_bp
 from routes.pipeline import pipeline_bp
 from routes.email_delivery import email_bp
+from routes.architecture import architecture_bp
 
 from routes.auth import (
     auth_bp,
@@ -26,6 +27,7 @@ def create_app():
     app.register_blueprint(certificates_bp)
     app.register_blueprint(pipeline_bp)
     app.register_blueprint(email_bp)
+    app.register_blueprint(architecture_bp)
 
     app.jinja_env.globals["get_csrf_token"] = csrf_token
 

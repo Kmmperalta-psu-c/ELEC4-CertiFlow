@@ -9,6 +9,7 @@ load_dotenv(BASE_DIR / ".env")
 
 
 class Config:
+
     SECRET_KEY = os.getenv("SECRET_KEY")
 
     DATABASE_PATH = BASE_DIR / "data" / "certiflow.db"
@@ -16,9 +17,38 @@ class Config:
     MAX_CONTENT_LENGTH = 10 * 1024 * 1024
 
     SESSION_COOKIE_HTTPONLY = True
+
     SESSION_COOKIE_SAMESITE = "Lax"
 
     SESSION_COOKIE_SECURE = (
         os.getenv("SESSION_COOKIE_SECURE", "false").lower()
         == "true"
     )
+
+    # Email delivery configuration
+
+    MAIL_MODE = os.getenv("MAIL_MODE", "preview")
+
+    MAIL_SERVER = os.getenv(
+        "MAIL_SERVER",
+        "smtp.gmail.com"
+    )
+
+    MAIL_PORT = int(os.getenv("MAIL_PORT", "587"))
+
+    MAIL_USERNAME = os.getenv("MAIL_USERNAME", "")
+
+    MAIL_PASSWORD = os.getenv("MAIL_PASSWORD", "")
+
+    MAIL_FROM = os.getenv("MAIL_FROM", MAIL_USERNAME)
+
+    MAIL_USE_TLS = (
+        os.getenv("MAIL_USE_TLS", "true").lower()
+        == "true"
+    )
+
+    MAIL_TIMEOUT = 15
+
+    MAIL_PREVIEW_DIR = BASE_DIR / "data" / "mail_preview"
+
+    CERTIFICATE_DIR = BASE_DIR / "data" / "generated"

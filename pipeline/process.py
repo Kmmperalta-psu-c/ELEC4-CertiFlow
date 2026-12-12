@@ -1,4 +1,4 @@
-﻿from abc import ABC, abstractmethod
+from abc import ABC, abstractmethod
 from datetime import date
 from pathlib import Path
 from uuid import uuid4
@@ -213,19 +213,15 @@ class PDFCertificateGenerator(CertificateGenerator):
         self,
         participant,
         seminar,
-        output_dir
+        output_dir,
+        certificate_code=None
     ):
 
         output_dir = Path(output_dir)
+        output_dir.mkdir(parents=True, exist_ok=True)
 
-        output_dir.mkdir(
-            parents=True,
-            exist_ok=True
-        )
-
-        certificate_code = (
-            "CF-" + uuid4().hex.upper()
-        )
+        if certificate_code is None:
+            certificate_code = "CF-" + uuid4().hex.upper()
 
         file_path = output_dir / (
             certificate_code + ".pdf"

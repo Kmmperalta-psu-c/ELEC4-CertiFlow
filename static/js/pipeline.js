@@ -103,6 +103,36 @@
 
     }
 
+    // Detailed metrics for the selected execution (no fabricated historical data).
+    function renderStageMetrics(run) {
+        document.querySelectorAll(".pipeline-stage").forEach(element => {
+            let detail = element.querySelector(".stage-metrics-detail");
+            if (!detail) {
+                detail = document.createElement("small");
+                detail.className = "stage-metrics-detail";
+                detail.style.whiteSpace = "pre-line";
+                detail.style.overflowWrap = "anywhere";
+                detail.style.fontWeight = "normal";
+                element.appendChild(detail);
+            }
+            const metric = run?.stage_metrics?.find(m => m.stage === element.dataset.stage);
+            if (!metric) {
+                detail.textContent = run ? "Metrics: Not recorded" : "No run selected";
+                return;
+            }
+            const lines = [
+                "Status: " + metric.status.replaceAll("_", " "),
+                "In: " + (metric.input_records ?? "N/A"),
+                "Out: " + (metric.output_records ?? "N/A"),
+                "Time: " + (metric.duration_ms == null ? "N/A" : metric.duration_ms + " ms")
+            ];
+            for (const [key, value] of Object.entries(metric.details || {})) {
+                lines.push(key.replaceAll("_", " ") + ": " + value);
+            }
+            detail.textContent = lines.join("\n");
+        });
+    }
+
     // Display recorded pipeline stages
 
     function updateStages(run) {
@@ -155,6 +185,13 @@
         if (run?.error_message) {
             runStatus.textContent += `: ${run.error_message}`;
         }
+        if (run && !run.stage_metrics) {
+            runStatus.textContent += " | Historical run: detailed metrics not recorded.";
+        }
+        if (run?.status === "failed" && run.stage_metrics) {
+            runStatus.textContent += " | Earlier stage counts are attempted work; database changes rolled back.";
+        }
+        renderStageMetrics(run);
 
     }
 
@@ -207,7 +244,15 @@
 
                 const row = document.createElement("tr");
 
-                row.appendChild(createCell(`#${run.id}`));
+                const runCell = createCell("");
+                const selectRun = document.createElement("button");
+                selectRun.type = "button";
+                selectRun.className = "secondary-button";
+                selectRun.textContent = `#${run.id}`;
+                selectRun.setAttribute("aria-label", `View metrics for run ${run.id}`);
+                selectRun.addEventListener("click", () => updateStages(run));
+                runCell.appendChild(selectRun);
+                row.appendChild(runCell);
                 row.appendChild(createCell(run.seminar_title));
                 row.appendChild(createCell(run.source_file));
                 row.appendChild(createCell(run.current_stage));

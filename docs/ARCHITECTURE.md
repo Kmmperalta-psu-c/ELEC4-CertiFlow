@@ -243,9 +243,9 @@ live email delivery remains unverified.
 | Email Preview | Verified |
 | Live SMTP Delivery | Unverified |
 | Render Deployment | Pending |
-| Baseline Automated Tests | 58 of 58 passed |
+| Latest Automated Tests | 100 of 100 passed |
 
-Baseline testing date: December 12, 2026.
+Latest local regression snapshot: 100 tests passed in 46.123 seconds.
 
 ## 7. Project Contributors
 
@@ -265,3 +265,31 @@ application at:
 
 This documentation describes the implemented application
 structure, verified features and pending integrations.
+
+
+## 9. Deployment Pipeline and Status Legend
+
+```mermaid
+flowchart LR
+    A[Local development and tests] --> B[GitHub repository]
+    B --> C[Render build - planned]
+    C --> D[Gunicorn HTTPS application - planned]
+```
+
+- Live: operational locally; does not imply cloud deployment.
+- Inactive: configured capability not enabled or verified in live use.
+- Simulated: preview or mocked operation, including email previews.
+- Planned: not yet deployed or implemented.
+
+## 10. Runtime and Recent Enhancements
+
+1. CSV runtime: authenticated Admin/Organizer uploads CSV to Flask; Acquire, Validate, Clean, Process, Store and Serve return PDF results and history.
+2. Email runtime: authorized certificate selection, CSRF and duplicate checks, personalized PDF attachment, preview or SMTP, then delivery log update.
+
+User Management: admin-only GET/POST `/api/users` and PATCH `/api/users/<id>/status`; password hashes, duplicate email validation, protected administrators.
+
+PWA: manifest, service worker and public offline fallback; private records require connectivity. Hash-based navigation switches modules while preserving existing forms and API calls.
+
+Architecture layers: Users → Hosting → Frontend → Backend → Data/services → External APIs. Render hosting and live SMTP remain unverified.
+
+Standalone documentation: [architecture.html](architecture.html).

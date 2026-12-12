@@ -1,0 +1,234 @@
+<section class="panel"
+         id="userManagement"
+         data-workspace-page
+         hidden>
+
+    <div class="section-heading">
+
+        <div>
+            <h2>User Management</h2>
+
+            <p>
+                Manage user accounts, roles and access
+                to the CertiFlow system.
+            </p>
+        </div>
+
+        <button type="button"
+                class="primary-button"
+                id="addUserButton">
+            + Add User
+        </button>
+
+    </div>
+
+    <input type="hidden"
+           id="userCsrfToken"
+           value="{{ get_csrf_token() }}">
+
+    <!-- ACCOUNT STATISTICS -->
+
+    <div class="email-summary">
+
+        <div class="email-summary-card">
+            <span>Total Users</span>
+            <strong id="totalUsers">0</strong>
+        </div>
+
+        <div class="email-summary-card">
+            <span>Administrators</span>
+            <strong id="totalAdmins">0</strong>
+        </div>
+
+        <div class="email-summary-card">
+            <span>Organizers</span>
+            <strong id="totalOrganizers">0</strong>
+        </div>
+
+        <div class="email-summary-card">
+            <span>Participants</span>
+            <strong id="totalParticipantUsers">0</strong>
+        </div>
+
+    </div>
+
+    <!-- SEARCH AND FILTERS -->
+
+    <div class="email-toolbar">
+
+        <input type="search"
+               id="userSearch"
+               class="search-input"
+               placeholder="Search name or email..."
+               aria-label="Search users">
+
+        <select id="userRoleFilter"
+                aria-label="Filter user role">
+
+            <option value="all">All roles</option>
+            <option value="admin">Administrator</option>
+            <option value="organizer">Organizer</option>
+            <option value="participant">Participant</option>
+
+        </select>
+
+        <select id="userStatusFilter"
+                aria-label="Filter account status">
+
+            <option value="all">All statuses</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+
+        </select>
+
+        <button type="button"
+                class="secondary-button"
+                id="refreshUsersButton">
+            Refresh
+        </button>
+
+    </div>
+
+    <p id="userMessage"
+       role="status"
+       aria-live="polite"></p>
+
+    <!-- USERS TABLE -->
+
+    <div class="table-wrapper">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Email Address</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="userTableBody">
+
+                <tr>
+                    <td colspan="6">
+                        Loading user accounts...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- ADD USER MODAL -->
+
+    <dialog id="userModal"
+            class="form-modal"
+            aria-labelledby="userModalTitle">
+
+        <form id="userForm">
+
+            <h2 id="userModalTitle">
+                Add User Account
+            </h2>
+
+            <label for="newUserName">
+                Full Name
+            </label>
+
+            <input type="text"
+                   id="newUserName"
+                   maxlength="150"
+                   required>
+
+            <label for="newUserEmail">
+                Email Address
+            </label>
+
+            <input type="email"
+                   id="newUserEmail"
+                   maxlength="254"
+                   autocomplete="off"
+                   required>
+
+            <label for="newUserRole">
+                Account Role
+            </label>
+
+            <select id="newUserRole" required>
+
+                <option value="">
+                    Select a role
+                </option>
+
+                <option value="organizer">
+                    Organizer
+                </option>
+
+                <option value="participant">
+                    Participant
+                </option>
+
+            </select>
+
+            <label for="newUserPassword">
+                Password
+            </label>
+
+            <input type="password"
+                   id="newUserPassword"
+                   minlength="8"
+                   maxlength="128"
+                   autocomplete="new-password"
+                   required>
+
+            <label>
+                <input type="checkbox"
+                       id="showUserPassword">
+                Show password
+            </label>
+
+            <p class="password-hint">
+                Use at least 8 characters with uppercase,
+                lowercase, number and special character.
+            </p>
+
+            <label for="confirmUserPassword">
+                Confirm Password
+            </label>
+
+            <input type="password"
+                   id="confirmUserPassword"
+                   minlength="8"
+                   maxlength="128"
+                   autocomplete="new-password"
+                   required>
+
+            <p id="userFormMessage"
+               role="alert"></p>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="secondary-button"
+                        id="cancelUserButton">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="primary-button"
+                        id="saveUserButton">
+                    Create Account
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+</section>

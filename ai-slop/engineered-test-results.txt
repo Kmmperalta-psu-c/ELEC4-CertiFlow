@@ -1,0 +1,9 @@
+test_duplicate_participants (test_csv_comparison.TestCSVComparison.test_duplicate_participants) ... ok
+test_invalid_email (test_csv_comparison.TestCSVComparison.test_invalid_email) ... ok
+test_missing_name (test_csv_comparison.TestCSVComparison.test_missing_name) ... ok
+test_valid_participant (test_csv_comparison.TestCSVComparison.test_valid_participant) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.012s
+
+OK

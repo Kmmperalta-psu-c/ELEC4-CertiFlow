@@ -1261,3 +1261,203 @@ body.dark #verificationResult.error {
         width: 100%;
     }
 }
+
+/* ========================================
+   USER MANAGEMENT
+======================================== */
+
+#userManagement .data-table {
+    min-width: 850px;
+}
+
+#userManagement .email-summary-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+}
+
+#userManagement .email-summary-card strong {
+    color: var(--text);
+}
+
+#userManagement .data-table td {
+    vertical-align: middle;
+}
+
+#userManagement .edit-button,
+#userManagement .delete-button {
+    white-space: nowrap;
+}
+
+#userManagement button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#userMessage,
+#userFormMessage {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+#userMessage.success,
+#userFormMessage.success {
+    color: #15803d;
+}
+
+#userMessage.error,
+#userFormMessage.error {
+    color: #b91c1c;
+}
+
+body.dark #userMessage.success,
+body.dark #userFormMessage.success {
+    color: #86efac;
+}
+
+body.dark #userMessage.error,
+body.dark #userFormMessage.error {
+    color: #fca5a5;
+}
+
+#userModal .password-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 16px;
+}
+
+#showUserPassword {
+    width: 16px;
+    height: 16px;
+    margin: 0 6px 0 0;
+    vertical-align: middle;
+    accent-color: var(--teal);
+    cursor: pointer;
+}
+
+#userModal label:has(#showUserPassword) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+    #userManagement .email-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    #userManagement .email-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #userManagement .email-toolbar select,
+    #userManagement .email-toolbar button,
+    #userManagement .search-input {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #userManagement .table-wrapper {
+        overflow-x: auto;
+    }
+
+    #userModal {
+        padding: 20px;
+    }
+
+}
+
+
+/* PAGE-BASED WORKSPACE NAVIGATION */
+
+html {
+    scroll-behavior: auto;
+}
+
+[data-workspace-page][hidden] {
+    display: none !important;
+}
+
+[data-workspace-page] {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.workspace {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.topbar-left {
+    min-width: 0;
+}
+
+#workspaceBreadcrumb {
+    overflow-wrap: anywhere;
+}
+
+[data-workspace-page].panel {
+    margin-bottom: 20px;
+}
+
+.content > footer {
+    margin-top: auto;
+}
+
+.nav-link[aria-current="page"] {
+    background: #304954;
+    color: #f1d19a;
+    font-weight: 600;
+}
+
+.table-wrapper {
+    max-width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+
+    .workspace {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .content {
+        padding: 18px;
+    }
+
+    .topbar {
+        gap: 10px;
+    }
+
+    #themeButton,
+    #menuButton {
+        flex-shrink: 0;
+    }
+
+    [data-workspace-page].panel {
+        width: 100%;
+    }
+
+}

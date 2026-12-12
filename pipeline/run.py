@@ -1,65 +1,101 @@
+"""Execute the complete six-stage CertiFlow demo pipeline."""
+
 from pathlib import Path
 
-from pipeline.acquire import read_participants
-from pipeline.validate import validate_participants
-from pipeline.clean import clean_participants
-from pipeline.process import process_participants
+from app import create_app
+from database.connection import get_db
+from database.seed import seed_database
+from pipeline.runner import run_pipeline
 
 
 def main():
 
-    base_dir = Path(__file__).resolve().parents[1]
+    app = create_app()
 
-    path = (
-        base_dir
-        / "data"
-        / "raw"
-        / "sample_participants.csv"
-    )
+    with app.app_context():
 
-    # Stage 1: Acquire
+        seed_database()
 
-    rows = read_participants(path)
+        db = get_db()
 
-    print(f"Acquire: {len(rows)} raw records read.")
+        seminar = db.execute(
+            """
+            SELECT id, title
+            FROM seminars
+            WHERE status = 'completed'
+            ORDER BY id
+            LIMIT 1
+            """
+        ).fetchone()
 
-    # Stage 2: Validate
+        if seminar is None:
+            raise ValueError("No completed seminar found.")
 
-    valid, invalid = validate_participants(rows)
+        base_dir = Path(app.root_path)
 
-    print(f"Validate: {len(valid)} valid records.")
-    print(f"Validate: {len(invalid)} invalid records.")
+        source_path = (
+            base_dir
+            / "data"
+            / "raw"
+            / "sample_participants.csv"
+        )
 
-    # Stage 3: Clean
+        output_dir = Path(
+            app.config["CERTIFICATE_DIR"]
+        )
 
-    cleaned, duplicates = clean_participants(valid)
+        print("\nCERTIFLOW SIX-STAGE PIPELINE")
+        print("=" * 45)
 
-    print(f"Clean: {len(cleaned)} cleaned records.")
-    print(f"Clean: {len(duplicates)} duplicates removed.")
+        print(f"Seminar: {seminar['title']}")
 
-    # Stage 4: Process
+        result = run_pipeline(
+            db,
+            seminar["id"],
+            source_path,
+            output_dir
+        )
 
-    seminar = {
-        "title": "Python Programming Seminar",
-        "seminar_date": "2026-12-08"
-    }
+        print("\nEXECUTION SUMMARY")
+        print("=" * 45)
 
-    output_dir = base_dir / "data" / "generated"
+        print(f"Run ID: {result['run_id']}")
+        print(f"Status: {result['status']}")
 
-    certificates = process_participants(
-        cleaned,
-        seminar,
-        output_dir
-    )
+        print(
+            f"Acquire: "
+            f"{result['total_records']} records"
+        )
 
-    print(
-        f"Process: {len(certificates)} "
-        "PDF certificates generated."
-    )
+        print(
+            f"Validate: "
+            f"{result['valid_records']} valid, "
+            f"{result['invalid_records']} invalid"
+        )
 
-    print(f"Output folder: {output_dir}")
+        print(
+            f"Clean: "
+            f"{result['duplicates_removed']} duplicates removed"
+        )
 
-    print("Certificate generation completed.")
+        print(
+            f"Process: "
+            f"{result['certificates_generated']} certificates generated"
+        )
+
+        print(
+            f"Skipped: "
+            f"{result['skipped_records']} records"
+        )
+
+        print(
+            f"Store: "
+            f"{result['certificates_generated']} certificates saved"
+        )
+
+        print("Serve: Execution results returned.")
+
+        print("\nPipeline completed successfully.")
 
 
 if __name__ == "__main__":

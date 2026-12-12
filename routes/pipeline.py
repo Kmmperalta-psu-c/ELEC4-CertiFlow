@@ -1,6 +1,7 @@
 """Pipeline execution and monitoring API."""
 
 from pathlib import Path
+import json
 from secrets import compare_digest
 from uuid import uuid4
 
@@ -176,4 +177,25 @@ def list_pipeline_runs():
         parameters
     ).fetchall()
 
-    return jsonify([dict(row) for row in rows])
+    # Only return metrics for runs already authorized by the query above.
+    metrics_by_run = {}
+    table_exists = db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'pipeline_stage_metrics'"
+    ).fetchone()
+    if table_exists:
+        metrics_rows = db.execute(
+            f"""SELECT m.run_id, m.metrics_json
+                FROM pipeline_stage_metrics m
+                JOIN pipeline_runs pr ON pr.id = m.run_id
+                JOIN seminars s ON s.id = pr.seminar_id
+                WHERE {condition}""", parameters
+        ).fetchall()
+        for item in metrics_rows:
+            metrics_by_run[item["run_id"]] = json.loads(item["metrics_json"])
+
+    result = []
+    for row in rows:
+        run = dict(row)
+        run["stage_metrics"] = metrics_by_run.get(run["id"])
+        result.append(run)
+    return jsonify(result)

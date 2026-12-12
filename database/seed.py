@@ -8,9 +8,9 @@ DEMO_PASSWORD = "CertiFlowDemo123!"
 
 
 PARTICIPANT_NAMES = [
-    "Mica Danielle Soriano",
-    "Kristine Mae Peralta",
-    "Maricris Panuyas",
+    "Emily Jane Anderson",
+    "Sofia Claire Bennett",
+    "Olivia Mae Carter",
     "Adrian James Garcia",
     "Nicole Anne Mendoza",
     "Joshua Daniel Ramos",

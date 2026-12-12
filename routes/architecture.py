@@ -19,9 +19,9 @@ def architecture_page():
             "technology": "HTML, CSS, JavaScript and Jinja2",
             "description": (
                 "Provides responsive dashboards, forms, "
-                "certificate management and user interaction."
+                "page-based navigation, certificate management and user interaction."
             ),
-            "status": "Implemented"
+            "status": "Live"
         },
 
         {
@@ -31,7 +31,7 @@ def architecture_page():
                 "Handles application logic, authentication, "
                 "REST API requests and role-based permissions."
             ),
-            "status": "Implemented"
+            "status": "Live"
         },
 
         {
@@ -41,7 +41,7 @@ def architecture_page():
                 "Stores users, seminars, participants, "
                 "certificates, email logs and pipeline history."
             ),
-            "status": "Implemented"
+            "status": "Live"
         },
 
         {
@@ -51,7 +51,7 @@ def architecture_page():
                 "Acquires, validates, cleans, processes, "
                 "stores and serves participant records."
             ),
-            "status": "Implemented"
+            "status": "Live"
         },
 
         {
@@ -61,7 +61,7 @@ def architecture_page():
                 "Generates personalized PDF certificates "
                 "with unique certificate identifiers."
             ),
-            "status": "Implemented"
+            "status": "Live"
         },
 
         {
@@ -71,7 +71,7 @@ def architecture_page():
                 "Generates certificate QR codes with "
                 "a local QR generator as fallback."
             ),
-            "status": "Implemented"
+            "status": "Live"
         },
 
         {
@@ -81,7 +81,7 @@ def architecture_page():
                 "Creates personalized emails with PDF "
                 "attachments and records delivery attempts."
             ),
-            "status": "Preview verified; live SMTP unverified"
+            "status": "Simulated"
         },
 
         {
@@ -89,11 +89,29 @@ def architecture_page():
             "technology": "Python unittest",
             "description": (
                 "Tests authentication, database operations, "
-                "REST APIs, pipeline and email automation."
+                "REST APIs, pipeline, email, PWA and user management."
             ),
-            "status": "Implemented"
+            "status": "Live"
         },
 
+        {
+            "name": "User Management",
+            "technology": "Flask REST API, SQLite and JavaScript",
+            "description": "Admin-only account creation, password hashing and activation controls.",
+            "status": "Live"
+        },
+        {
+            "name": "Progressive Web App",
+            "technology": "Web Manifest and Service Worker",
+            "description": "Installable interface and public offline fallback; protected records require connectivity.",
+            "status": "Live"
+        },
+        {
+            "name": "Live SMTP Delivery",
+            "technology": "SMTP with TLS",
+            "description": "Configured capability; real delivery is not verified. Preview mode is used for demonstrations.",
+            "status": "Inactive"
+        },
         {
             "name": "Cloud Deployment",
             "technology": "Render and Gunicorn",

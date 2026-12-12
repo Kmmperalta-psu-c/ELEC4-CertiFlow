@@ -1,0 +1,249 @@
+/* ========================================
+   CERTIFLOW AI SLOP COMPARISON
+======================================== */
+
+.comparison-stats,
+.evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+
+/* TEST SUMMARY */
+
+.result-card {
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--background);
+}
+
+.result-card > span {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.result-card > strong {
+    display: block;
+    font-size: 48px;
+    line-height: 1.4;
+    margin: 8px 0;
+}
+
+.result-card p,
+.result-card small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.progress-track {
+    height: 12px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 18px 0 12px;
+}
+
+.progress-failed {
+    width: 25%;
+    height: 100%;
+    background: #dc2626;
+    border-radius: 20px;
+}
+
+.progress-passed {
+    width: 100%;
+    height: 100%;
+    background: #16a34a;
+    border-radius: 20px;
+}
+
+.passed-text {
+    color: #15803d;
+    font-weight: 700;
+}
+
+.failed-text {
+    color: #b91c1c;
+    font-weight: 700;
+}
+
+.dark-mode .passed-text {
+    color: #86efac;
+}
+
+.dark-mode .failed-text {
+    color: #fca5a5;
+}
+
+.improvement-note {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    background: var(--soft);
+}
+
+.improvement-note strong {
+    font-size: 20px;
+    color: var(--primary);
+}
+
+.improvement-note p {
+    margin-top: 5px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* SCREENSHOT EVIDENCE */
+
+.evidence-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.evidence-card h3 {
+    margin: 12px 0 16px;
+    font-size: 17px;
+}
+
+.evidence-card img,
+.final-evidence img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    transition: opacity 0.2s;
+}
+
+.evidence-card img:hover,
+.final-evidence img:hover {
+    opacity: 0.9;
+}
+
+.evidence-card p {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.before-label,
+.after-label {
+    display: inline-block;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 5px;
+}
+
+.before-label {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.after-label {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.mobile-card img {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+.final-evidence {
+    max-width: 900px;
+    margin: 24px auto;
+}
+
+/* COMPARISON TABLE */
+
+.comparison-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 24px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.comparison-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+
+.comparison-table th {
+    padding: 15px;
+    background: #142a36;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.comparison-table td {
+    padding: 16px 15px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+.comparison-table tbody tr:nth-child(even) {
+    background: var(--background);
+}
+
+.comparison-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.comparison-table .total-row {
+    font-weight: 700;
+    background: var(--soft);
+}
+
+/* DISCLOSURE */
+
+.disclosure-note {
+    margin-top: 16px;
+}
+
+.documentation-link {
+    display: inline-block;
+    margin-top: 24px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+    .comparison-stats,
+    .evidence-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .result-card,
+    .evidence-card {
+        padding: 18px;
+    }
+
+    .result-card > strong {
+        font-size: 38px;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+        padding: 12px;
+    }
+
+    .comparison-table {
+        font-size: 12px;
+    }
+
+}

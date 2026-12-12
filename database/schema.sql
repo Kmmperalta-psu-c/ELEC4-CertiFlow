@@ -144,3 +144,10 @@ ON email_logs(certificate_id);
 
 CREATE INDEX IF NOT EXISTS idx_pipeline_runs_seminar
 ON pipeline_runs(seminar_id);
+
+-- Per-run measured stage metrics (legacy runs have no row)
+CREATE TABLE IF NOT EXISTS pipeline_stage_metrics (
+    run_id INTEGER PRIMARY KEY,
+    metrics_json TEXT NOT NULL,
+    FOREIGN KEY (run_id) REFERENCES pipeline_runs(id) ON DELETE CASCADE
+);

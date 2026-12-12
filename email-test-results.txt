@@ -1,0 +1,65 @@
+test_header_only (test_acquire.AcquireTests.test_header_only) ... ok
+test_missing_file (test_acquire.AcquireTests.test_missing_file) ... ok
+test_sample_csv (test_acquire.AcquireTests.test_sample_csv) ... ok
+test_admin_can_view_all_seminars (test_app.AppTests.test_admin_can_view_all_seminars) ... ok
+test_dashboard_requires_login (test_app.AppTests.test_dashboard_requires_login) ... ok
+test_dashboard_statistics (test_app.AppTests.test_dashboard_statistics) ... ok
+test_duplicate_participant (test_app.AppTests.test_duplicate_participant) ... ok
+test_health (test_app.AppTests.test_health) ... ok
+test_home_authenticated (test_app.AppTests.test_home_authenticated) ... ok
+test_home_requires_login (test_app.AppTests.test_home_requires_login) ... ok
+test_invalid_login (test_app.AppTests.test_invalid_login) ... ok
+test_invalid_participant_email (test_app.AppTests.test_invalid_participant_email) ... ok
+test_logout (test_app.AppTests.test_logout) ... ok
+test_not_found (test_app.AppTests.test_not_found) ... ok
+test_organizer_cannot_add_to_other_seminar (test_app.AppTests.test_organizer_cannot_add_to_other_seminar) ... ok
+test_organizer_cannot_view_other_seminar (test_app.AppTests.test_organizer_cannot_view_other_seminar) ... ok
+test_organizer_seminar_access (test_app.AppTests.test_organizer_seminar_access) ... ok
+test_participant_can_view_own_record (test_app.AppTests.test_participant_can_view_own_record) ... ok
+test_participant_cannot_create_records (test_app.AppTests.test_participant_cannot_create_records) ... ok
+test_participant_crud (test_app.AppTests.test_participant_crud) ... ok
+test_participant_csrf_protection (test_app.AppTests.test_participant_csrf_protection) ... ok
+test_participant_list (test_app.AppTests.test_participant_list) ... ok
+test_participant_seminar_access_denied (test_app.AppTests.test_participant_seminar_access_denied) ... ok
+test_seminar_crud (test_app.AppTests.test_seminar_crud) ... ok
+test_seminar_csrf_protection (test_app.AppTests.test_seminar_csrf_protection) ... ok
+test_seminar_invalid_data (test_app.AppTests.test_seminar_invalid_data) ... ok
+test_seminar_with_participants_cannot_be_deleted (test_app.AppTests.test_seminar_with_participants_cannot_be_deleted) ... ok
+test_successful_login (test_app.AppTests.test_successful_login) ... ok
+test_certificate_code_in_message (test_email.EmailAutomationTests.test_certificate_code_in_message) ... ok
+test_correct_recipient (test_email.EmailAutomationTests.test_correct_recipient) ... ok
+test_correct_sender (test_email.EmailAutomationTests.test_correct_sender) ... ok
+test_demo_email_delivery_blocked (test_email.EmailAutomationTests.test_demo_email_delivery_blocked) ... ok
+test_invalid_delivery_mode (test_email.EmailAutomationTests.test_invalid_delivery_mode) ... ok
+test_missing_certificate_file (test_email.EmailAutomationTests.test_missing_certificate_file) ... ok
+test_missing_smtp_credentials (test_email.EmailAutomationTests.test_missing_smtp_credentials) ... ok
+test_pdf_attachment_content (test_email.EmailAutomationTests.test_pdf_attachment_content) ... ok
+test_pdf_attachment_exists (test_email.EmailAutomationTests.test_pdf_attachment_exists) ... ok
+test_pdf_attachment_filename (test_email.EmailAutomationTests.test_pdf_attachment_filename) ... ok
+test_personalized_greeting (test_email.EmailAutomationTests.test_personalized_greeting) ... ok
+test_personalized_subject (test_email.EmailAutomationTests.test_personalized_subject) ... ok
+test_preview_contains_attachment (test_email.EmailAutomationTests.test_preview_contains_attachment) ... ok
+test_preview_generation (test_email.EmailAutomationTests.test_preview_generation) ... ok
+test_smtp_failure_mocked (test_email.EmailAutomationTests.test_smtp_failure_mocked) ... ok
+test_smtp_success_mocked (test_email.EmailAutomationTests.test_smtp_success_mocked) ... ok
+test_unique_preview_files (test_email.EmailAutomationTests.test_unique_preview_files) ... ok
+test_missing_file (test_pipeline.TestAcquisition.test_missing_file) ... ok
+test_read_csv_file (test_pipeline.TestAcquisition.test_read_csv_file) ... ok
+test_normalize_record (test_pipeline.TestCleaning.test_normalize_record) ... ok
+test_remove_duplicates (test_pipeline.TestCleaning.test_remove_duplicates) ... ok
+test_generate_certificate (test_pipeline.TestPDFGeneration.test_generate_certificate) ... ok
+test_external_api_fallback (test_pipeline.TestQRCode.test_external_api_fallback) ... ok
+test_external_api_success (test_pipeline.TestQRCode.test_external_api_success) ... ok
+test_local_qr_generation (test_pipeline.TestQRCode.test_local_qr_generation) ... ok
+test_empty_batch (test_pipeline.TestRecursion.test_empty_batch) ... ok
+test_recursive_batch (test_pipeline.TestRecursion.test_recursive_batch) ... ok
+test_invalid_email (test_pipeline.TestValidation.test_invalid_email) ... ok
+test_missing_name (test_pipeline.TestValidation.test_missing_name) ... ok
+test_valid_participant (test_pipeline.TestValidation.test_valid_participant) ... ok
+
+----------------------------------------------------------------------
+Ran 58 tests in 11.123s
+
+OK
+QR API unavailable: Simulated connection failure
+Using local QR generator.

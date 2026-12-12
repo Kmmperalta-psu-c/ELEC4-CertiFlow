@@ -1004,12 +1004,222 @@
 
             <section class="panel" id="delivery">
 
-                <h2>Email Delivery</h2>
+                <div class="section-heading">
 
-                <p>
-                    Delivery logs and resend functionality
-                    will be added here.
-                </p>
+                    <div>
+
+                        <h2>Email Delivery</h2>
+
+                        <p>
+                            Send personalized certificates
+                            through automated mail merge.
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            class="secondary-button"
+                            id="refreshEmailButton">
+
+                        Refresh
+
+                    </button>
+
+                </div>
+
+                <input type="hidden"
+                       id="emailCsrfToken"
+                       value="{{ get_csrf_token() }}">
+
+                <!-- EMAIL MODE -->
+
+                <div class="email-mode-notice"
+                     id="emailModeNotice">
+
+                    Checking email configuration...
+
+                </div>
+
+                <!-- EMAIL STATISTICS -->
+
+                <div class="email-summary">
+
+                    <div class="email-summary-card">
+
+                        <span>Total Certificates</span>
+
+                        <strong id="mailTotal">0</strong>
+
+                    </div>
+
+                    <div class="email-summary-card">
+
+                        <span>Sent</span>
+
+                        <strong id="mailSent">0</strong>
+
+                    </div>
+
+                    <div class="email-summary-card">
+
+                        <span>Pending</span>
+
+                        <strong id="mailPending">0</strong>
+
+                    </div>
+
+                    <div class="email-summary-card">
+
+                        <span>Failed</span>
+
+                        <strong id="mailFailed">0</strong>
+
+                    </div>
+
+                </div>
+
+                <!-- EMAIL SEARCH AND ACTIONS -->
+
+                <div class="email-toolbar">
+
+                    <input type="search"
+                           class="search-input"
+                           id="emailSearch"
+                           placeholder="Search participant or seminar..."
+                           aria-label="Search email recipients">
+
+                    <select id="emailStatusFilter"
+                            aria-label="Filter delivery status">
+
+                        <option value="all">
+                            All statuses
+                        </option>
+
+                        <option value="not_sent">
+                            Not sent
+                        </option>
+
+                        <option value="pending">
+                            Pending
+                        </option>
+
+                        <option value="sent">
+                            Sent
+                        </option>
+
+                        <option value="failed">
+                            Failed
+                        </option>
+
+                    </select>
+
+                    <button type="button"
+                            class="primary-button"
+                            id="sendSelectedEmails"
+                            disabled>
+
+                        Process Selected
+
+                    </button>
+
+                </div>
+
+                <p id="emailMessage"
+                   role="status"
+                   aria-live="polite"></p>
+
+                <!-- EMAIL RECIPIENTS TABLE -->
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+
+                                    <input type="checkbox"
+                                           id="selectAllEmails"
+                                           aria-label="Select all visible recipients"
+                                           disabled>
+
+                                </th>
+
+                                <th>Participant</th>
+                                <th>Recipient Email</th>
+                                <th>Seminar</th>
+                                <th>Status</th>
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="emailCertificateBody">
+
+                            <tr>
+
+                                <td colspan="6">
+                                    Loading certificates...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- EMAIL DELIVERY HISTORY -->
+
+                <div class="email-history">
+
+                    <h3>Delivery History</h3>
+
+                    <p>
+                        Track processed, successful
+                        and failed email attempts.
+                    </p>
+
+                    <div class="table-wrapper">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Participant</th>
+                                    <th>Recipient</th>
+                                    <th>Subject</th>
+                                    <th>Status</th>
+                                    <th>Processed At</th>
+                                    <th>Remarks</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="emailLogBody">
+
+                                <tr>
+
+                                    <td colspan="6">
+                                        No delivery records yet.
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
 
             </section>
 
@@ -1038,6 +1248,8 @@
     <script src="{{ url_for('static', filename='js/pipeline.js') }}"></script>
 
     <script src="{{ url_for('static', filename='js/certificates.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/email_delivery.js') }}"></script>
 
 </body>
 </html>

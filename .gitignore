@@ -13,3 +13,5 @@ data/processed/*
 # Generated certificates and uploaded files
 data/generated/
 data/uploads/
+# Private email previews
+data/mail_preview/

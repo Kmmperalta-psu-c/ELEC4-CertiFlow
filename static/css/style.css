@@ -1101,3 +1101,163 @@ body.dark #verificationResult.error {
         grid-template-columns: 1fr;
     }
 }
+
+/* ========================================
+   EMAIL DELIVERY DASHBOARD
+======================================== */
+
+.email-mode-notice {
+    padding: 14px 16px;
+    margin: 16px 0;
+    border: 1px solid #416f73;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.email-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.email-summary-card {
+    padding: 18px;
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-radius: 10px;
+}
+
+.email-summary-card span {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.email-summary-card strong {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.email-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.email-toolbar .search-input {
+    flex: 1;
+    min-width: 180px;
+    margin: 0;
+}
+
+.email-toolbar select {
+    padding: 10px 12px;
+    border-radius: 7px;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+.email-toolbar select option {
+    background: #ffffff;
+    color: #142a36;
+}
+
+.email-history {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.email-history h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.email-history p {
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.email-status[data-status="sent"] {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.email-status[data-status="pending"] {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.email-status[data-status="failed"] {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.email-status[data-status="not_sent"] {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+#emailMessage {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 12px 0;
+}
+
+#delivery input[type="checkbox"] {
+    accent-color: #416f73;
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+}
+
+#delivery button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#delivery .data-table td {
+    vertical-align: middle;
+}
+
+#delivery .secondary-button {
+    white-space: nowrap;
+}
+
+/* EMAIL DELIVERY RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .email-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .email-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .email-toolbar .search-input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .email-summary-card {
+        padding: 14px;
+    }
+
+    .email-summary-card strong {
+        font-size: 24px;
+    }
+
+    .email-toolbar select,
+    .email-toolbar button {
+        width: 100%;
+    }
+}

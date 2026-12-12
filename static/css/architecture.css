@@ -667,3 +667,20 @@ footer {
     }
 
 }
+
+/* Final architecture additions */
+.dot.inactive { background: #64748b; }
+.status-inactive { color: #334155; background: #e2e8f0; }
+.layer-label { font-size: 12px; color: var(--muted); font-weight: 700; margin: 8px 0; }
+.deployment-flow { display: flex; align-items: stretch; gap: 10px; margin: 20px 0; }
+.deployment-flow .diagram-node { flex: 1; }
+.deployment-flow .connector { align-self: center; }
+.runtime-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin: 20px 0; }
+.runtime-list { padding-left: 22px; font-size: 14px; color: var(--muted); }
+.runtime-list li { margin-bottom: 10px; }
+.runtime-heading { margin: 20px 0 10px; }
+@media (max-width: 768px) {
+    .deployment-flow { flex-direction: column; }
+    .deployment-flow .connector { transform: rotate(90deg); }
+    .runtime-grid { grid-template-columns: 1fr; }
+}

@@ -1,8 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>CertiFlow | Dashboard</title>
 
@@ -11,6 +15,9 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% include 'pwa_head.html' %}
+
 </head>
 
 <body>
@@ -20,12 +27,14 @@
     <aside class="sidebar" id="sidebar">
 
         <div class="brand">
+
             <div class="brand-icon">C</div>
 
             <div>
                 <h2>CertiFlow</h2>
                 <small>Certificate Automation</small>
             </div>
+
         </div>
 
         <p class="nav-label">WORKSPACE</p>
@@ -72,31 +81,34 @@
 
             {% endif %}
 
+            {% if g.user['role'] == 'admin' %}
+
+<a class="nav-link" href="#userManagement">
+    User Management
+</a>
+
+{% endif %}
+
         </nav>
+
+        <!-- SYSTEM NAVIGATION -->
 
         <p class="nav-label">SYSTEM</p>
 
-<nav>
-
-    <a class="nav-link"
-       href="{{ url_for('architecture.architecture_page') }}">
-
-        System Architecture
-
-    </a>
-
-    <a class="nav-link"
-       href="{{ url_for('health') }}">
-
-        API Status
-
-    </a>
-
-</nav>
-
         <nav>
 
-            <a class="nav-link" href="{{ url_for('health') }}">
+            <a class="nav-link"
+               href="{{ url_for('architecture.architecture_page') }}">
+                System Architecture
+            </a>
+
+            <a class="nav-link"
+               href="{{ url_for('comparison.comparison_page') }}">
+                AI Slop Comparison
+            </a>
+
+            <a class="nav-link"
+               href="{{ url_for('health') }}">
                 API Status
             </a>
 
@@ -133,7 +145,7 @@
 
     <!-- MAIN WORKSPACE -->
 
-    <main class="workspace" id="dashboard">
+    <main class="workspace" id="workspace">
 
         <!-- TOPBAR -->
 
@@ -150,7 +162,7 @@
 
                 </button>
 
-                <span>Workspace / Dashboard</span>
+                <span id="workspaceBreadcrumb">Workspace / Dashboard</span>
 
             </div>
 
@@ -165,6 +177,8 @@
         </header>
 
         <div class="content">
+
+            <div id="dashboard" data-workspace-page>
 
             <!-- WELCOME SECTION -->
 
@@ -278,11 +292,13 @@
 
             </section>
 
+            </div>
+
             {% if g.user['role'] in ['admin', 'organizer'] %}
 
             <!-- SEMINAR MANAGEMENT -->
 
-            <section class="panel" id="seminars">
+            <section class="panel" id="seminars" data-workspace-page>
 
                 <div class="section-heading">
 
@@ -337,9 +353,11 @@
                         <tbody id="seminarTableBody">
 
                             <tr>
+
                                 <td colspan="5">
                                     Loading seminars...
                                 </td>
+
                             </tr>
 
                         </tbody>
@@ -443,7 +461,7 @@
 
             <!-- PARTICIPANT MANAGEMENT -->
 
-            <section class="panel" id="participantManagement">
+            <section class="panel" id="participantManagement" data-workspace-page>
 
                 <div class="section-heading">
 
@@ -500,9 +518,11 @@
                         <tbody id="participantTableBody">
 
                             <tr>
+
                                 <td colspan="6">
                                     Loading participants...
                                 </td>
+
                             </tr>
 
                         </tbody>
@@ -610,7 +630,7 @@
 
             <!-- CSV IMPORT AND PIPELINE -->
 
-            <section class="panel" id="participants">
+            <section class="panel" id="participants" data-workspace-page>
 
                 <div class="section-heading">
 
@@ -750,7 +770,7 @@
 
             <!-- PIPELINE MONITORING -->
 
-            <section class="panel" id="pipeline">
+            <section class="panel" id="pipeline" data-workspace-page>
 
                 <div class="section-heading">
 
@@ -896,7 +916,7 @@
 
             <!-- CERTIFICATE MANAGEMENT -->
 
-            <section class="panel" id="certificates">
+            <section class="panel" id="certificates" data-workspace-page>
 
                 <div class="section-heading">
 
@@ -982,7 +1002,7 @@
 
             <!-- CERTIFICATE VERIFICATION -->
 
-            <section class="panel" id="verification">
+            <section class="panel" id="verification" data-workspace-page>
 
                 <h2>Certificate Verification</h2>
 
@@ -1020,7 +1040,7 @@
 
             <!-- EMAIL DELIVERY -->
 
-            <section class="panel" id="delivery">
+            <section class="panel" id="delivery" data-workspace-page>
 
                 <div class="section-heading">
 
@@ -1242,6 +1262,11 @@
             </section>
 
             {% endif %}
+            {% if g.user['role'] == 'admin' %}
+
+    {% include 'user_management.html' %}
+
+{% endif %}
 
             <!-- FOOTER -->
 
@@ -1268,6 +1293,12 @@
     <script src="{{ url_for('static', filename='js/certificates.js') }}"></script>
 
     <script src="{{ url_for('static', filename='js/email_delivery.js') }}"></script>
+    {% if g.user['role'] == 'admin' %}
+
+<script src="{{ url_for('static', filename='js/users.js') }}"></script>
+
+{% endif %}
 
 </body>
+
 </html>

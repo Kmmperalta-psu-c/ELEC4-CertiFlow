@@ -1,0 +1,26 @@
+<!-- CertiFlow Progressive Web App Integration -->
+
+<link rel="manifest"
+      href="{{ url_for('pwa.manifest') }}">
+
+<meta name="theme-color"
+      content="#142a36">
+
+<meta name="mobile-web-app-capable"
+      content="yes">
+
+<meta name="apple-mobile-web-app-capable"
+      content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style"
+      content="default">
+
+<meta name="apple-mobile-web-app-title"
+      content="CertiFlow">
+
+<link rel="apple-touch-icon"
+      href="{{ url_for('static', filename='pwa/icon-192.png') }}">
+
+<script defer
+        src="{{ url_for('static', filename='pwa/register.js') }}">
+</script>

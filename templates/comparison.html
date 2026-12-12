@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CertiFlow | AI Slop Comparison</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/architecture.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/comparison.css') }}">
+
+    {% include 'pwa_head.html' %}
+
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <a href="{{ url_for('home') }}" class="brand">
+
+            <span class="brand-icon">C</span>
+
+            <div>
+                <strong>CertiFlow</strong>
+                <small>Certificate Automation</small>
+            </div>
+
+        </a>
+
+        <div class="header-actions">
+
+            <button id="themeButton"
+                    class="theme-button"
+                    aria-label="Toggle dark mode">
+                &#9789;
+            </button>
+
+            <a href="{{ url_for('home') }}"
+               class="back-button">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+
+            <p class="eyebrow">
+                AI SLOP VS. ENGINEERED VERSION · CS-20
+            </p>
+
+            <h1>From AI-generated to engineered.</h1>
+
+            <p>
+                A comparison of the initial AI-generated
+                prototype and the improved CertiFlow system
+                through structured development, validation,
+                responsive design and automated testing.
+            </p>
+
+        </section>
+
+        <!-- TESTING SUMMARY -->
+
+        <section class="panel">
+
+            <p class="eyebrow">
+                01 / TESTING PERFORMANCE
+            </p>
+
+            <h2>Before and After Engineering</h2>
+
+            <p class="muted">
+                Both versions were evaluated using the same
+                four CSV import scenarios and expected results.
+            </p>
+
+            <div class="comparison-stats">
+
+                <article class="result-card">
+
+                    <span>Initial AI Slop</span>
+
+                    <strong class="failed-text">1/4</strong>
+
+                    <p>25% passing rate</p>
+
+                    <div class="progress-track">
+
+                        <div class="progress-failed"></div>
+
+                    </div>
+
+                    <small>3 failed test cases</small>
+
+                </article>
+
+                <article class="result-card">
+
+                    <span>Engineered Version</span>
+
+                    <strong class="passed-text">4/4</strong>
+
+                    <p>100% passing rate</p>
+
+                    <div class="progress-track">
+
+                        <div class="progress-passed"></div>
+
+                    </div>
+
+                    <small>0 failed test cases</small>
+
+                </article>
+
+            </div>
+
+            <div class="improvement-note">
+
+                <strong>+75 percentage points</strong>
+
+                <p>
+                    Improvement in passing rate across
+                    the four equivalent CSV test scenarios.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- DESKTOP COMPARISON -->
+
+        <section class="panel">
+
+            <p class="eyebrow">
+                02 / DESKTOP INTERFACE
+            </p>
+
+            <h2>Desktop Design Comparison</h2>
+
+            <div class="evidence-grid">
+
+                <article class="evidence-card">
+
+                    <span class="before-label">
+                        AI Slop
+                    </span>
+
+                    <h3>Initial Prototype</h3>
+
+                    <a href="{{ url_for(
+                        'comparison.comparison_evidence',
+                        filename='03_slop_desktop.png'
+                    ) }}" target="_blank" rel="noopener">
+
+                        <img src="{{ url_for(
+                            'comparison.comparison_evidence',
+                            filename='03_slop_desktop.png'
+                        ) }}"
+                        alt="Initial AI-generated desktop dashboard"
+                        loading="lazy">
+
+                    </a>
+
+                    <p>
+                        Basic dashboard prototype with
+                        limited application functionality.
+                    </p>
+
+                </article>
+
+                <article class="evidence-card">
+
+                    <span class="after-label">
+                        Engineered
+                    </span>
+
+                    <h3>Improved Dashboard</h3>
+
+                    <a href="{{ url_for(
+                        'comparison.comparison_evidence',
+                        filename='06_engineered_desktop.png'
+                    ) }}" target="_blank" rel="noopener">
+
+                        <img src="{{ url_for(
+                            'comparison.comparison_evidence',
+                            filename='06_engineered_desktop.png'
+                        ) }}"
+                        alt="Engineered CertiFlow desktop dashboard"
+                        loading="lazy">
+
+                    </a>
+
+                    <p>
+                        Customized interface with organized
+                        navigation and improved visual consistency.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- MOBILE COMPARISON -->
+
+        <section class="panel">
+
+            <p class="eyebrow">
+                03 / MOBILE RESPONSIVENESS
+            </p>
+
+            <h2>Mobile Design Comparison</h2>
+
+            <div class="evidence-grid">
+
+                <article class="evidence-card mobile-card">
+
+                    <span class="before-label">
+                        AI Slop
+                    </span>
+
+                    <h3>Initial Mobile Layout</h3>
+
+                    <a href="{{ url_for(
+                        'comparison.comparison_evidence',
+                        filename='04_slop_mobile.png'
+                    ) }}" target="_blank" rel="noopener">
+
+                        <img src="{{ url_for(
+                            'comparison.comparison_evidence',
+                            filename='04_slop_mobile.png'
+                        ) }}"
+                        alt="Initial AI-generated mobile layout"
+                        loading="lazy">
+
+                    </a>
+
+                    <p>
+                        Fixed-width layout with limited
+                        adaptation to smaller screens.
+                    </p>
+
+                </article>
+
+                <article class="evidence-card mobile-card">
+
+                    <span class="after-label">
+                        Engineered
+                    </span>
+
+                    <h3>Responsive Mobile Layout</h3>
+
+                    <a href="{{ url_for(
+                        'comparison.comparison_evidence',
+                        filename='07_engineered_mobile.png'
+                    ) }}" target="_blank" rel="noopener">
+
+                        <img src="{{ url_for(
+                            'comparison.comparison_evidence',
+                            filename='07_engineered_mobile.png'
+                        ) }}"
+                        alt="Engineered responsive mobile layout"
+                        loading="lazy">
+
+                    </a>
+
+                    <p>
+                        Responsive components designed
+                        for smaller screen sizes.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- TEN-ROW COMPARISON -->
+
+        <section class="panel">
+
+            <p class="eyebrow">
+                04 / TECHNICAL COMPARISON
+            </p>
+
+            <h2>AI Slop vs. Engineered System</h2>
+
+            <div class="comparison-table-wrapper">
+
+                <table class="comparison-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>No.</th>
+                            <th>Criteria</th>
+                            <th>AI Slop</th>
+                            <th>Engineered Version</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for criterion, before, after
+                               in comparisons %}
+
+                        <tr>
+
+                            <td>{{ loop.index }}</td>
+
+                            <td>
+                                <strong>{{ criterion }}</strong>
+                            </td>
+
+                            <td>{{ before }}</td>
+
+                            <td>{{ after }}</td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- EQUIVALENT TEST CASES -->
+
+        <section class="panel">
+
+            <p class="eyebrow">
+                05 / AUTOMATED TEST COMPARISON
+            </p>
+
+            <h2>Equivalent CSV Test Cases</h2>
+
+            <div class="comparison-table-wrapper">
+
+                <table class="comparison-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Test Scenario</th>
+                            <th>Expected Records</th>
+                            <th>AI Slop</th>
+                            <th>Engineered</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Valid participant</td>
+                            <td>1</td>
+                            <td class="passed-text">Passed</td>
+                            <td class="passed-text">Passed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Missing participant name</td>
+                            <td>0</td>
+                            <td class="failed-text">Failed</td>
+                            <td class="passed-text">Passed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Invalid email address</td>
+                            <td>0</td>
+                            <td class="failed-text">Failed</td>
+                            <td class="passed-text">Passed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Duplicate participants</td>
+                            <td>1</td>
+                            <td class="failed-text">Failed</td>
+                            <td class="passed-text">Passed</td>
+                        </tr>
+
+                        <tr class="total-row">
+                            <td>Total Passed</td>
+                            <td>4 scenarios</td>
+                            <td class="failed-text">1/4</td>
+                            <td class="passed-text">4/4</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- TESTING SCREENSHOTS -->
+
+        <section class="panel">
+
+            <p class="eyebrow">
+                06 / TESTING EVIDENCE
+            </p>
+
+            <h2>Before and After Test Results</h2>
+
+            <div class="evidence-grid">
+
+                <article class="evidence-card">
+
+                    <span class="before-label">
+                        AI Slop
+                    </span>
+
+                    <h3>Original Test Results</h3>
+
+                    <a href="{{ url_for(
+                        'comparison.comparison_evidence',
+                        filename='05_slop_test_results.png'
+                    ) }}" target="_blank" rel="noopener">
+
+                        <img src="{{ url_for(
+                            'comparison.comparison_evidence',
+                            filename='05_slop_test_results.png'
+                        ) }}"
+                        alt="Original CSV testing results"
+                        loading="lazy">
+
+                    </a>
+
+                    <p>Four tests executed; three failures.</p>
+
+                </article>
+
+                <article class="evidence-card">
+
+                    <span class="after-label">
+                        Engineered
+                    </span>
+
+                    <h3>Improved Test Results</h3>
+
+                    <a href="{{ url_for(
+                        'comparison.comparison_evidence',
+                        filename='23_engineered_comparison_tests.png'
+                    ) }}" target="_blank" rel="noopener">
+
+                        <img src="{{ url_for(
+                            'comparison.comparison_evidence',
+                            filename='23_engineered_comparison_tests.png'
+                        ) }}"
+                        alt="Four passing engineered CSV tests"
+                        loading="lazy">
+
+                    </a>
+
+                    <p>Four equivalent tests; zero failures.</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- FINAL SYSTEM TESTING -->
+
+        <section class="panel">
+
+            <p class="eyebrow">
+                07 / SYSTEM QUALITY
+            </p>
+
+            <h2>Complete Automated Testing</h2>
+
+            <div class="testing-grid">
+
+                <article class="testing-card">
+
+                    <strong>77</strong>
+
+                    <span>Total tests</span>
+
+                </article>
+
+                <article class="testing-card">
+
+                    <strong>77</strong>
+
+                    <span>Passed tests</span>
+
+                </article>
+
+                <article class="testing-card">
+
+                    <strong>0</strong>
+
+                    <span>Failed tests</span>
+
+                </article>
+
+            </div>
+
+            <div class="final-evidence">
+
+                <a href="{{ url_for(
+                    'comparison.comparison_evidence',
+                    filename='24_final_system_tests.png'
+                ) }}" target="_blank" rel="noopener">
+
+                    <img src="{{ url_for(
+                        'comparison.comparison_evidence',
+                        filename='24_final_system_tests.png'
+                    ) }}"
+                    alt="Final 77 passing automated tests"
+                    loading="lazy">
+
+                </a>
+
+            </div>
+
+            <p class="muted">
+
+                Local testing snapshot: December 12, 2026.
+                The complete system test suite includes
+                authentication, REST APIs, database operations,
+                certificate generation, email automation,
+                integration and CSV comparison tests.
+
+                The 77-test suite is broader than the original
+                four-test comparison and is reported separately.
+
+            </p>
+
+        </section>
+
+        <!-- AI USE AND LIMITATIONS -->
+
+        <section class="panel">
+
+            <p class="eyebrow">
+                08 / RESPONSIBLE AI USE
+            </p>
+
+            <h2>Engineering Improvements and AI Assistance</h2>
+
+            <p class="muted">
+
+                Generative AI assisted with the initial
+                prototype, code development, debugging,
+                test preparation and documentation.
+
+                The engineered version was developed through
+                iterative implementation, local execution,
+                validation, Git-based collaboration and
+                peer review.
+
+            </p>
+
+            <p class="muted disclosure-note">
+
+                Screenshots document different development
+                stages and should not be interpreted as
+                live system statistics. The equivalent
+                CSV tests measure validation and duplicate
+                handling, not overall system security.
+
+                Live SMTP delivery and cloud deployment
+                remain unverified at this documentation stage.
+
+            </p>
+
+            <a href="{{ url_for('architecture.architecture_page') }}"
+               class="back-button documentation-link">
+
+                View System Architecture
+
+            </a>
+
+        </section>
+
+        <footer>
+
+            CertiFlow &copy; 2026 |
+            ELEC4 Python | CS-20
+
+        </footer>
+
+    </main>
+
+    <script>
+
+        const themeButton =
+            document.getElementById("themeButton");
+
+        function applyTheme(theme) {
+
+            document.body.classList.toggle(
+                "dark-mode",
+                theme === "dark"
+            );
+
+            themeButton.textContent =
+                theme === "dark"
+                    ? "\u2600"
+                    : "\u263D";
+
+        }
+
+        applyTheme(
+            localStorage.getItem(
+                "certiflow-architecture-theme"
+            ) || "light"
+        );
+
+        themeButton.addEventListener("click", () => {
+
+            const nextTheme =
+                document.body.classList.contains("dark-mode")
+                    ? "light"
+                    : "dark";
+
+            localStorage.setItem(
+                "certiflow-architecture-theme",
+                nextTheme
+            );
+
+            applyTheme(nextTheme);
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -2,6 +2,8 @@
 """Orchestrate the CertiFlow data processing pipeline."""
 
 from pathlib import Path
+from time import perf_counter
+import json
 
 from pipeline.acquire import read_participants
 from pipeline.validate import validate_participants
@@ -15,6 +17,26 @@ from pipeline.store import (
 )
 
 from pipeline.serve import summarize_results
+
+
+# Recorded stage metrics (CertiFlow)
+STAGES = ("acquire", "validate", "clean", "process", "store", "serve")
+
+
+def ensure_metrics_table(db):
+    # Safe for existing databases; does not modify historical runs.
+    db.execute("""CREATE TABLE IF NOT EXISTS pipeline_stage_metrics (
+    run_id INTEGER PRIMARY KEY,
+    metrics_json TEXT NOT NULL,
+    FOREIGN KEY (run_id) REFERENCES pipeline_runs(id) ON DELETE CASCADE
+)""")
+
+
+def save_stage_metrics(db, run_id, metrics):
+    db.execute(
+        "INSERT OR REPLACE INTO pipeline_stage_metrics (run_id, metrics_json) VALUES (?, ?)",
+        (run_id, json.dumps(metrics))
+    )
 
 
 def update_stage(db, run_id, stage):
@@ -54,6 +76,8 @@ def run_pipeline(db, seminar_id, source_path, output_dir):
     if seminar["status"] == "cancelled":
         raise ValueError("Cannot process a cancelled seminar.")
 
+    ensure_metrics_table(db)
+
     cursor = db.execute(
         """
         INSERT INTO pipeline_runs
@@ -83,27 +107,50 @@ def run_pipeline(db, seminar_id, source_path, output_dir):
     valid = []
     invalid = []
 
+    metrics = {name: {"stage": name, "status": "not_run",
+                      "input_records": None, "output_records": None,
+                      "duration_ms": None, "details": {}}
+               for name in STAGES}
+    started = None
+
+    def begin(name, count=None):
+        nonlocal started, stage
+        stage = name
+        started = perf_counter()
+        metrics[name].update(status="running", input_records=count)
+        update_stage(db, run_id, name)
+
+    def finish(count, **details):
+        metrics[stage].update(
+            status="completed", output_records=count,
+            duration_ms=round((perf_counter() - started) * 1000, 3),
+            details=details
+        )
+
     try:
 
         # Stage 1: Acquire
 
+        begin("acquire")
         rows = read_participants(source_path)
         total = len(rows)
+        finish(total, acquired=total)
 
         # Stage 2: Validate
 
-        stage = "validate"
-        update_stage(db, run_id, stage)
+        begin("validate", total)
 
         valid, invalid = validate_participants(rows)
 
         if not valid:
+            metrics[stage]["output_records"] = 0
+            metrics[stage]["details"] = {"valid": 0, "invalid": len(invalid)}
             raise ValueError("No valid participant records found.")
+        finish(len(valid), valid=len(valid), invalid=len(invalid))
 
         # Stage 3: Clean
 
-        stage = "clean"
-        update_stage(db, run_id, stage)
+        begin("clean", len(valid))
 
         cleaned, duplicates = clean_participants(valid)
 
@@ -113,11 +160,13 @@ def run_pipeline(db, seminar_id, source_path, output_dir):
             cleaned
         )
 
+        finish(len(eligible), normalized=len(cleaned),
+               duplicates_removed=len(duplicates), skipped=len(skipped))
+
         # Stage 4: Process
         # Generate certificates using recursion
 
-        stage = "process"
-        update_stage(db, run_id, stage)
+        begin("process", len(eligible))
 
         generator = PDFCertificateGenerator()
 
@@ -129,10 +178,11 @@ def run_pipeline(db, seminar_id, source_path, output_dir):
             generated
         )
 
+        finish(len(generated), generated=len(generated))
+
         # Stage 5: Store
 
-        stage = "store"
-        update_stage(db, run_id, stage)
+        begin("store", len(generated))
 
         stored = store_certificates(
             db,
@@ -140,10 +190,11 @@ def run_pipeline(db, seminar_id, source_path, output_dir):
             generated
         )
 
+        finish(len(stored), certificates_saved=len(stored))
+
         # Stage 6: Serve
 
-        stage = "serve"
-        update_stage(db, run_id, stage)
+        begin("serve", len(stored))
 
         results = summarize_results(
             run_id,
@@ -154,6 +205,10 @@ def run_pipeline(db, seminar_id, source_path, output_dir):
             stored,
             skipped
         )
+
+        finish(len(stored), certificates_reported=len(stored))
+        results["stage_metrics"] = list(metrics.values())
+        save_stage_metrics(db, run_id, results["stage_metrics"])
 
         db.execute(
             """
@@ -180,6 +235,11 @@ def run_pipeline(db, seminar_id, source_path, output_dir):
 
     except Exception as error:
 
+        if started is not None:
+            metrics[stage].update(
+                status="failed",
+                duration_ms=round((perf_counter() - started) * 1000, 3)
+            )
         db.rollback()
 
         # Remove newly generated files if storage failed.
@@ -216,6 +276,7 @@ def run_pipeline(db, seminar_id, source_path, output_dir):
             )
         )
 
+        save_stage_metrics(db, run_id, list(metrics.values()))
         db.commit()
 
         raise

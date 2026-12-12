@@ -17,6 +17,8 @@
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/architecture.css') }}">
 
+    {% include 'pwa_head.html' %}
+
 </head>
 
 <body>
@@ -83,18 +85,23 @@
 
             <h2>Implementation Status</h2>
 
+            <!-- FINAL ARCHITECTURE UPDATE -->
             <div class="legend">
 
                 <div>
                     <span class="dot implemented"></span>
-                    Implemented
+                    Live
                 </div>
 
                 <div>
                     <span class="dot preview"></span>
-                    Preview verified
+                    Simulated
                 </div>
 
+                <div>
+                    <span class="dot inactive"></span>
+                    Inactive
+                </div>
                 <div>
                     <span class="dot planned"></span>
                     Planned
@@ -104,6 +111,10 @@
 
             <p class="muted">
 
+                Live means operational locally, not necessarily deployed.
+                Inactive means not enabled or not verified in live use.
+                Simulated means preview or mock operation.
+                Planned means not yet deployed or implemented.
                 The local application is operational.
                 Email preview generation has been verified.
                 Live SMTP delivery and cloud deployment
@@ -130,6 +141,7 @@
             </p>
 
             <div class="architecture-diagram">
+                <p class="layer-label">1 / Users</p>
 
                 <div class="diagram-row">
 
@@ -150,8 +162,13 @@
                 <div class="connector">&#8595;</div>
 
                 <div class="diagram-node wide-node">
+                    <strong>2 / Hosting</strong>
+                    <small>Local Flask server (Live) | Render + Gunicorn (Planned)</small>
+                </div>
+                <div class="connector">&#8597;</div>
+                <div class="diagram-node wide-node">
 
-                    <strong>Frontend Interface</strong>
+                    <strong>3 / Frontend Interface</strong>
 
                     <small>
                         HTML · CSS · JavaScript · Jinja2
@@ -163,7 +180,7 @@
 
                 <div class="diagram-node backend-node">
 
-                    <strong>Python Flask Backend</strong>
+                    <strong>4 / Python Flask Backend</strong>
 
                     <small>
                         Authentication · REST API · Business Logic
@@ -177,6 +194,7 @@
 
                 <div class="connector">&#8597;</div>
 
+                <p class="layer-label">5 / Data and application services</p>
                 <div class="diagram-row service-row">
 
                     <div class="diagram-node service-node">
@@ -228,10 +246,10 @@
 
                     <div class="diagram-node output-node">
 
-                        <strong>External QR API</strong>
+                        <strong>6 / External QR API</strong>
 
                         <small>
-                            goQR with Local Fallback
+                            goQR with Local Fallback; SMTP is separately supported but inactive in the demo
                         </small>
 
                     </div>
@@ -267,8 +285,10 @@
                 <article class="component-card">
 
                     <span class="component-status
-                        {% if component.status == 'Implemented' %}
+                        {% if component.status == 'Live' %}
                             status-implemented
+                        {% elif component.status == 'Inactive' %}
+                            status-inactive
                         {% elif component.status == 'Planned' %}
                             status-planned
                         {% else %}
@@ -570,7 +590,7 @@
                 <article class="component-card">
 
                     <span class="component-status status-implemented">
-                        Implemented
+                        Live
                     </span>
 
                     <h3>goQR API</h3>
@@ -587,7 +607,7 @@
                 <article class="component-card">
 
                     <span class="component-status status-preview">
-                        Preview verified
+                        Simulated
                     </span>
 
                     <h3>Email and Mail Merge</h3>
@@ -634,9 +654,9 @@
 
                 <article class="testing-card">
 
-                    <strong>58/58</strong>
+                    <strong>100/100</strong>
 
-                    <span>Baseline automated tests</span>
+                    <span>Latest verified automated tests</span>
 
                 </article>
 
@@ -660,8 +680,7 @@
 
             <p class="muted">
 
-                Baseline results recorded during local
-                development on December 12, 2026.
+                Local regression test snapshot: 100 tests passed in 46.123 seconds.
                 These figures are a documentation snapshot,
                 not live database statistics.
 
@@ -729,6 +748,52 @@
 
             </div>
 
+        </section>
+
+
+        <section class="panel">
+            <p class="eyebrow">09 / DEPLOYMENT</p>
+            <h2>Deployment Pipeline</h2>
+            <div class="deployment-flow">
+                <div class="diagram-node service-node"><strong>Local development</strong><small>Live - Flask, SQLite and unittest</small></div>
+                <div class="connector">&#8594;</div>
+                <div class="diagram-node service-node"><strong>GitHub</strong><small>Version control and reviewed merges</small></div>
+                <div class="connector">&#8594;</div>
+                <div class="diagram-node output-node"><strong>Render / Gunicorn</strong><small>Planned - build, environment and start command</small></div>
+                <div class="connector">&#8594;</div>
+                <div class="diagram-node output-node"><strong>HTTPS application</strong><small>Planned - live URL and device verification</small></div>
+            </div>
+            <p class="muted">Cloud hosting and actual phone installation are pending verification. Local PWA tests do not prove cloud deployment.</p>
+        </section>
+        <section class="panel">
+            <p class="eyebrow">10 / RUNTIME FLOWS</p>
+            <h2>Runtime Workflows</h2>
+            <div class="runtime-grid">
+                <article class="component-card">
+                    <h3>Flow A: CSV to certificate</h3>
+                    <ol class="runtime-list">
+                        <li>Admin or Organizer signs in and selects a seminar.</li>
+                        <li>Frontend submits CSV and CSRF token to the Flask pipeline API.</li>
+                        <li>Backend checks authentication and seminar permissions.</li>
+                        <li>Acquire, Validate and Clean prepare eligible records.</li>
+                        <li>Process generates QR and PDF using recursive batching; local QR is the fallback.</li>
+                        <li>Store saves records and files; Serve returns results and history.</li>
+                    </ol>
+                </article>
+                <article class="component-card">
+                    <h3>Flow B: Personalized email</h3>
+                    <ol class="runtime-list">
+                        <li>Admin or Organizer selects generated certificates.</li>
+                        <li>Flask checks role, scope, CSRF and previous successful delivery.</li>
+                        <li>Email service personalizes the message and attaches the PDF.</li>
+                        <li>Preview mode saves an EML file without sending a message.</li>
+                        <li>SMTP mode can submit mail when enabled; real delivery remains unverified.</li>
+                        <li>SQLite records the outcome and the frontend refreshes delivery history.</li>
+                    </ol>
+                </article>
+            </div>
+            <h3 class="runtime-heading">Account management and PWA</h3>
+            <p class="muted">Admin requests /api/users to list, create and activate or deactivate accounts. Flask validates roles, CSRF, email and password, and stores password hashes in SQLite. Page-based navigation switches visible workspace modules without a full reload. The service worker caches public PWA assets and provides an offline fallback; authenticated records and REST operations require an online connection.</p>
         </section>
 
         <footer>

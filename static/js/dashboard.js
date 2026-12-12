@@ -61,25 +61,114 @@ document.addEventListener("keydown", (event) => {
     }
 });
 
-// Active navigation
+// Page-based workspace navigation
 
-const navLinks = document.querySelectorAll(
-    '.nav-link[href^="#"]'
+const navLinks = Array.from(
+    document.querySelectorAll('.nav-link[href^="#"]')
 );
 
-navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-        navLinks.forEach((item) => {
-            item.classList.remove("active");
-            item.removeAttribute("aria-current");
-        });
+const workspacePages = Array.from(
+    document.querySelectorAll("[data-workspace-page]")
+);
 
-        link.classList.add("active");
-        link.setAttribute("aria-current", "location");
+const workspaceBreadcrumb = document.getElementById(
+    "workspaceBreadcrumb"
+);
 
-        closeSidebar();
+function showWorkspacePage() {
+
+    const requestedPage = window.location.hash.slice(1);
+
+    const availablePage = workspacePages.find(
+        page => page.id === requestedPage
+    );
+
+    const selectedPage = availablePage
+        ? availablePage.id
+        : "dashboard";
+
+    workspacePages.forEach(page => {
+
+        page.hidden = page.id !== selectedPage;
+
     });
+
+    let pageTitle = "Dashboard";
+
+    navLinks.forEach(link => {
+
+        const isActive =
+            link.getAttribute("href") === "#" + selectedPage;
+
+        link.classList.toggle("active", isActive);
+
+        if (isActive) {
+
+            link.setAttribute("aria-current", "page");
+
+            pageTitle = link.textContent.trim();
+
+        } else {
+
+            link.removeAttribute("aria-current");
+
+        }
+
+    });
+
+    if (workspaceBreadcrumb) {
+
+        workspaceBreadcrumb.textContent =
+            "Workspace / " + pageTitle;
+
+    }
+
+    document.title = "CertiFlow | " + pageTitle;
+
+    closeSidebar();
+
+    window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant"
+    });
+
+    if (selectedPage === "dashboard") {
+
+        loadDashboardStats();
+
+    }
+
+}
+
+navLinks.forEach(link => {
+
+    link.addEventListener("click", event => {
+
+        event.preventDefault();
+
+        const target = link.getAttribute("href");
+
+        if (window.location.hash === target) {
+
+            showWorkspacePage();
+
+        } else {
+
+            window.location.hash = target;
+
+        }
+
+    });
+
 });
+
+window.addEventListener(
+    "hashchange",
+    showWorkspacePage
+);
+
+showWorkspacePage();
 
 // CSV file selection and validation
 
@@ -202,5 +291,3 @@ async function loadDashboardStats() {
         }
     }
 }
-
-loadDashboardStats();

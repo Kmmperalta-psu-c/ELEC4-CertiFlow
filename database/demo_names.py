@@ -22,7 +22,7 @@ ADMIN_NAMES = [
 ]
 
 ORGANIZER_NAMES = [
-    "Sir. Carl Gustaf Patrik B. Ferrer",
+    "Dr. Nathaniel Brooks",
     "Engr. Rafael Mendoza",
     "Dr. Angela Reyes",
     "Prof. Christian Garcia",
@@ -41,5 +41,6 @@ ORGANIZER_NAMES = [
     "Engr. Alyssa Morales",
     "Prof. Daniel Lopez",
     "Dr. Bianca Valdez",
-    "Engr. Samantha Rosario"
+    "Engr. Samantha Rosario",
+    "Prof. Lucas Mitchell"
 ]

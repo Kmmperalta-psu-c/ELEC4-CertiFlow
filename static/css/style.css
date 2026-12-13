@@ -1461,3 +1461,78 @@ html {
     }
 
 }
+/* Pipeline Monitoring - Table Alignment Fix */
+
+#pipeline table th,
+#pipeline table td {
+    vertical-align: middle;
+}
+
+#pipeline .status-badge {
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+    min-width: 85px;
+    text-align: center;
+    display: inline-block;
+}
+
+#pipeline table td:first-child {
+    min-width: 65px;
+    white-space: nowrap;
+}
+
+#pipeline table td:first-child button {
+    white-space: nowrap;
+    min-width: 45px;
+}
+
+#pipeline table th:nth-child(8),
+#pipeline table td:nth-child(8) {
+    min-width: 105px;
+    white-space: nowrap;
+}
+/* Certificate Management - Table Alignment Fix */
+
+#certificates table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#certificates table th,
+#certificates table td {
+    padding: 16px 14px;
+    vertical-align: middle;
+    text-align: left;
+}
+
+#certificates table th:nth-child(4),
+#certificates table td:nth-child(4) {
+    white-space: nowrap;
+}
+
+#certificates table th:nth-child(5),
+#certificates table td:nth-child(5),
+#certificates table th:nth-child(6),
+#certificates table td:nth-child(6) {
+    text-align: center;
+    white-space: nowrap;
+}
+
+#certificates .status-badge {
+    display: inline-block;
+    min-width: 85px;
+    text-align: center;
+    white-space: nowrap;
+    word-break: normal;
+}
+
+#certificates table td:last-child a,
+#certificates table td:last-child button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px;
+    white-space: nowrap;
+    text-align: center;
+}

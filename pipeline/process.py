@@ -628,6 +628,9 @@ class PDFCertificateGenerator(CertificateGenerator):
             max_width=72
         )
 
+        from certiflow_additions.signatures import draw_signature
+        draw_signature(pdf, seminar.get("_cf_signature"), center, 104, 180, 36)
+
         # Signature line
 
         pdf.setStrokeColor(NAVY)

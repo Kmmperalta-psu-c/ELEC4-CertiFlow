@@ -58,6 +58,12 @@ def approvals():
             decision=request.form.get('decision','')
             review_account(db,uid,g.user['id'],decision,request.form.get('identity_checked')=='yes')
             flash('Registration '+decision+'.','success')
+            try:
+                from .auto_delivery import after_approval
+                notice=after_approval(db,uid,decision)
+                if notice:flash('Account notification email: '+notice+'.','success' if notice=='sent' else 'error')
+            except Exception:
+                db.rollback();flash('Account review saved; notification email could not be confirmed.','error')
         except ValueError as exc:flash(str(exc),'error')
         return redirect(url_for('cf_additions.approvals'),code=303)
     response=Response(render_template('cf_approvals.html',rows=review_list(db),csrf=csrf_token()))
@@ -103,3 +109,5 @@ def prevent_unapproved_activation():
 
 # Certificate Studio routes (registered on the same blueprint).
 from . import studio
+
+from . import notify_routes

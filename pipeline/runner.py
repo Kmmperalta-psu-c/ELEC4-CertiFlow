@@ -72,6 +72,8 @@ def run_pipeline(db, seminar_id, source_path, output_dir):
         raise ValueError("Seminar not found.")
 
     seminar = dict(seminar)
+    from certiflow_additions.signatures import get_signature
+    seminar["_cf_signature"] = get_signature(db, seminar_id)
     from certiflow_additions.storage import selected_design
     seminar["_certiflow_design_id"] = selected_design(db, seminar_id)
 
@@ -233,6 +235,15 @@ def run_pipeline(db, seminar_id, source_path, output_dir):
 
         db.commit()
 
+        # Certificates are committed. Email failure must never roll back generation.
+        try:
+            from certiflow_additions.auto_delivery import after_generation
+            after_generation(db, results, generated)
+        except Exception:
+            import logging
+            db.rollback()
+            logging.getLogger(__name__).warning("Automatic email processing failed; check delivery logs.")
+            results["automatic_email_error"] = "Check delivery logs before retrying."
         return results
 
     except Exception as error:

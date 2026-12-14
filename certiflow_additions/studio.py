@@ -6,6 +6,7 @@ from flask import abort, current_app, flash, g, redirect, render_template, reque
 from database.connection import get_db
 from routes.auth import csrf_token, validate_csrf, role_required
 from .routes import additions_bp
+from .signatures import get_signature
 from .designs import catalog, DESIGNS, PALETTES
 from .storage import allowed_seminar, ensure_tables, selected_design
 from .studio_helpers import (MAX_BATCH,MAX_CSV_BYTES,parse_roster,manual_roster,add_pending,roster,selected_ids,eligible_rows)
@@ -64,6 +65,9 @@ def studio():
                         writer=csv.writer(f);writer.writerow(['name','email']);writer.writerows((p['full_name'],p['email']) for p in rows)
                     result=run_pipeline(db,seminar_id,path,output_dir)
                 flash(f"Pipeline run #{result.get('run_id','?')}: {result.get('certificates_generated',0)} new certificate(s), {result.get('skipped_records',0)} skipped. Check results and Pipeline Monitoring.",'success' if result.get('status')=='completed' else 'error')
+                if result.get('automatic_email'):
+                    m=result['automatic_email'];flash(f"Automatic email: {m['sent']} accepted, {m['failed']} failed, {m['skipped']} skipped. Check Email Delivery logs and recipient inbox.",'success' if not m['failed'] else 'error')
+                if result.get('automatic_email_error'):flash(result['automatic_email_error'],'error')
             else:abort(400)
         except ValueError as exc:
             db.rollback();flash(str(exc),'error')
@@ -72,6 +76,6 @@ def studio():
         return redirect(url_for('cf_additions.studio',seminar_id=seminar_id,category=category),code=303)
     records=roster(db,seminar_id) if seminar else []
     chosen=selected_design(db,seminar_id) if seminar else None
-    response=current_app.make_response(render_template('cf_studio.html',seminars=seminars,seminar=seminar,category=category,designs=catalog(category),chosen=chosen,chosen_design=DESIGNS.get(chosen),records=records,csrf=csrf_token(),max_batch=MAX_BATCH))
+    response=current_app.make_response(render_template('cf_studio.html',seminars=seminars,seminar=seminar,category=category,designs=catalog(category),chosen=chosen,chosen_design=DESIGNS.get(chosen),records=records,csrf=csrf_token(),max_batch=MAX_BATCH,signature_exists=bool(get_signature(db,seminar_id)) if seminar else False))
     response.headers['Cache-Control']='no-store'
     return response

@@ -107,6 +107,8 @@ def generate_designed(design_id, participant, seminar, output_dir, certificate_c
         for x,y,text,font,size,maxw,col in text_items(d,participant['name'],seminar,code):
             c.setFont(font,_size(text,font,size,maxw));c.setFillColor(HexColor(col));c.drawCentredString(x,y,text)
         c.setStrokeColor(HexColor(d.accent));c.setLineWidth(1.2);c.line(W/2-180,H-279,W/2+180,H-279);c.line(W/2-100,126,W/2+100,126)
+        from .signatures import draw_signature
+        draw_signature(c,seminar.get('_cf_signature'),W/2,128,180,36)
         qr,_=qr_factory(code)
         x,y=105,80;c.setFillColor(HexColor('#FFFFFF'));c.rect(x-4,y-4,88,88,fill=1,stroke=0);c.drawImage(ImageReader(qr),x,y,80,80)
         c.setFont('Helvetica',8);c.setFillColor(HexColor(d.ink));c.drawCentredString(x+40,y-13,'Verify with Certificate ID')

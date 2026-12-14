@@ -98,6 +98,13 @@ def deliver_email(message, config):
             )
         }
 
+    if mode == "brevo":
+        from certiflow_additions.live_mail import send_brevo, LiveMailError
+        try:
+            return send_brevo(message, config)
+        except LiveMailError as exc:
+            raise EmailDeliveryError(str(exc)) from exc
+
     if mode != "smtp":
 
         raise EmailDeliveryError(

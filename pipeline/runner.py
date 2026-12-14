@@ -72,6 +72,8 @@ def run_pipeline(db, seminar_id, source_path, output_dir):
         raise ValueError("Seminar not found.")
 
     seminar = dict(seminar)
+    from certiflow_additions.storage import selected_design
+    seminar["_certiflow_design_id"] = selected_design(db, seminar_id)
 
     if seminar["status"] == "cancelled":
         raise ValueError("Cannot process a cancelled seminar.")

@@ -53,6 +53,9 @@ def authorize_request():
 @pipeline_bp.post("/run")
 def execute_pipeline():
 
+    if g.user is None or g.user["role"] != "organizer":
+        return jsonify(error="Only organizers can generate certificates."), 403
+
     db = get_db()
 
     seminar_id = request.form.get(

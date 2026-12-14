@@ -11,6 +11,8 @@ from routes.architecture import architecture_bp
 from routes.comparison import comparison_bp
 from routes.pwa import pwa_bp
 from routes.users import users_bp
+# CertiFlow CS-20 template extension
+from certiflow_additions.routes import additions_bp
 
 from routes.auth import (
     auth_bp,
@@ -34,6 +36,7 @@ def create_app():
     app.register_blueprint(comparison_bp)
     app.register_blueprint(pwa_bp)
     app.register_blueprint(users_bp)
+    app.register_blueprint(additions_bp)
 
     app.jinja_env.globals["get_csrf_token"] = csrf_token
 

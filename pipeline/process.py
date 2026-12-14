@@ -217,6 +217,11 @@ class PDFCertificateGenerator(CertificateGenerator):
         certificate_code=None
     ):
 
+        # CertiFlow CS-20 template extension
+        if seminar.get("_certiflow_design_id"):
+            from certiflow_additions.designs import generate_designed
+            return generate_designed(seminar["_certiflow_design_id"], participant, seminar, output_dir, certificate_code)
+
         output_dir = Path(output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)
 

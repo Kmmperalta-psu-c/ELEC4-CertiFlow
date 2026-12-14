@@ -55,14 +55,25 @@
                 Participants
             </a>
 
-            <a class="nav-link" href="#participants">
+            {% if g.user['role'] == 'organizer' %}
+<a class="nav-link" href="#participants">
                 CSV Import
             </a>
+{% endif %}
 
             <a class="nav-link" href="#pipeline">
                 Pipeline Monitoring
             </a>
 
+            {% endif %}
+
+            {% if g.user['role'] == 'organizer' %}
+            <a class="nav-link" href="{{ url_for('cf_additions.studio') }}">Certificate Studio</a>
+            <a class="nav-link" href="{{ url_for('cf_additions.gallery') }}">Certificate Designs</a>
+            {% endif %}
+            {% if g.user['role'] == 'admin' %}
+            <a class="nav-link" href="{{ url_for('cf_additions.approvals') }}">Account Approvals</a>
+            <a class="nav-link" href="{{ url_for('cf_additions.assignments') }}">Seminar Assignments</a>
             {% endif %}
 
             <a class="nav-link" href="#certificates">
@@ -630,7 +641,7 @@
 
             <!-- CSV IMPORT AND PIPELINE -->
 
-            <section class="panel" id="participants" data-workspace-page>
+            <section class="panel" id="participants" data-workspace-page {% if g.user['role'] == 'admin' %}style="display:none!important" inert aria-hidden="true"{% endif %}>
 
                 <div class="section-heading">
 

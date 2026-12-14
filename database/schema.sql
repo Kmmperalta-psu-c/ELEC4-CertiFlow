@@ -151,3 +151,32 @@ CREATE TABLE IF NOT EXISTS pipeline_stage_metrics (
     metrics_json TEXT NOT NULL,
     FOREIGN KEY (run_id) REFERENCES pipeline_runs(id) ON DELETE CASCADE
 );
+
+-- CS-20 extension metadata and invitations
+
+CREATE TABLE IF NOT EXISTS certiflow_template_preferences (
+    seminar_id INTEGER PRIMARY KEY REFERENCES seminars(id) ON DELETE CASCADE,
+    design_id TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS certiflow_registration_invites (
+    token_hash TEXT PRIMARY KEY,
+    email TEXT NOT NULL,
+    role TEXT NOT NULL CHECK(role IN ('organizer','participant')),
+    issued_by INTEGER NOT NULL REFERENCES users(id),
+    expires_at INTEGER NOT NULL,
+    used_at INTEGER
+);
+
+-- Self-registration approval metadata
+
+CREATE TABLE IF NOT EXISTS certiflow_account_reviews (
+ user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+ status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected')),
+ requested_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ reviewed_at TEXT,
+ reviewed_by INTEGER REFERENCES users(id)
+);
+CREATE TRIGGER IF NOT EXISTS certiflow_review_activation_guard
+BEFORE UPDATE OF is_active ON users
+WHEN NEW.is_active=1 AND EXISTS (SELECT 1 FROM certiflow_account_reviews WHERE user_id=NEW.id AND status!='approved')
+BEGIN SELECT RAISE(ABORT, 'Account approval required'); END;

@@ -32,6 +32,10 @@ def studio():
             if action=='design':
                 design=values.get('design_id','')
                 if design not in DESIGNS or DESIGNS[design].category!=category:raise ValueError('Choose a design in this theme.')
+                from .premium import request_payment
+                if not request_payment(db,seminar_id,design,values):
+                    flash("Payment pending admin verification. Select again after approval.","success")
+                    return redirect(url_for("cf_additions.studio",seminar_id=seminar_id,category=category),code=303)
                 ensure_tables(db)
                 db.execute('INSERT INTO certiflow_template_preferences(seminar_id,design_id) VALUES(?,?) ON CONFLICT(seminar_id) DO UPDATE SET design_id=excluded.design_id',(seminar_id,design))
                 db.commit();flash('Design saved. It applies to new certificates only.','success')

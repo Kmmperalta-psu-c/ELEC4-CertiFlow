@@ -28,6 +28,9 @@ SUBTITLE='SEMINAR & WORKSHOP'
 class Design:
     id:str; category:str; name:str; layout:int; ink:str; accent:str; paper:str
 
+    @property
+    def premium(self): return self.layout in (3,4) or self.category=="elegant"
+
 def catalog(category=None):
     return [Design(f'{cat}-{layout*10+i+1:02}',cat,f'{name} / {LAYOUTS[layout]}',layout,ink,accent,paper)
             for cat in ('classic','modern','elegant') if category is None or cat==category
@@ -51,17 +54,6 @@ def shapes(d):
             r += [('poly',[(x,y),(x+sx*100,y),(x+sx*75,y+sy*12),(x+sx*12,y+sy*12),(x+sx*12,y+sy*75),(x,y+sy*100)],a)]
     else:
         r += [('rect',0,H-30,W,21,a),('rect',0,H-36,W,6,b),('rect',0,9,W,17,a),('rect',0,26,W,5,b),('line',65,H-72,W-65,H-72,b,1.5),('line',65,54,W-65,54,b,1.5)]
-    # Theme-specific decorative emblems; no event-type branding.
-    cx,cy=W/2,H-113
-    if d.category=='classic':
-        # Open book, suitable for seminars and workshops.
-        r += [('poly',[(cx-23,cy+14),(cx-4,cy+10),(cx-4,cy-15),(cx-23,cy-10)],a),('poly',[(cx+23,cy+14),(cx+4,cy+10),(cx+4,cy-15),(cx+23,cy-10)],a),('line',cx,cy+12,cx,cy-16,b,2)]
-    elif d.category=='modern':
-        # Geometric diamond mark.
-        r += [('poly',[(cx,cy+22),(cx+22,cy),(cx,cy-22),(cx-22,cy)],a),('poly',[(cx,cy+12),(cx+12,cy),(cx,cy-12),(cx-12,cy)],b)]
-    else:
-        import math
-        r += [('poly',[(cx+math.cos(math.pi/2+i*math.pi/5)*(20 if i%2==0 else 9),cy+math.sin(math.pi/2+i*math.pi/5)*(20 if i%2==0 else 9)) for i in range(10)],b)]
     return r
 
 def text_items(d, name, seminar, code):
@@ -104,6 +96,8 @@ def generate_designed(design_id, participant, seminar, output_dir, certificate_c
                 x,y,x2,y2,col,sw=p;c.setStrokeColor(HexColor(col));c.setLineWidth(sw);c.line(x,y,x2,y2)
             elif kind=='poly':
                 pts,col=p;c.setFillColor(HexColor(col));q=c.beginPath();q.moveTo(*pts[0]);[q.lineTo(*v) for v in pts[1:]];q.close();c.drawPath(q,fill=1,stroke=0)
+        from .seminar_brand import draw_badge
+        draw_badge(c,seminar.get("title",""),W/2,H-113)
         for x,y,text,font,size,maxw,col in text_items(d,participant['name'],seminar,code):
             c.setFont(font,_size(text,font,size,maxw));c.setFillColor(HexColor(col));c.drawCentredString(x,y,text)
         c.setStrokeColor(HexColor(d.accent));c.setLineWidth(1.2);c.line(W/2-180,H-279,W/2+180,H-279);c.line(W/2-100,126,W/2+100,126)
@@ -117,7 +111,7 @@ def generate_designed(design_id, participant, seminar, output_dir, certificate_c
         tmp.unlink(missing_ok=True)
     return {'certificate_code':code,'file_path':str(path),'name':participant['name'],'email':participant['email']}
 
-def preview_svg(design_id):
+def preview_svg(design_id, seminar=None):
     d=DESIGNS[canonical_design_id(design_id)]; out=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(d.name)} sample certificate">']
     for s in shapes(d):
         kind,*p=s
@@ -130,6 +124,9 @@ def preview_svg(design_id):
         else:
             pts,col=p;out.append(f'<polygon points="{" ".join(f"{x},{H-y}" for x,y in pts)}" fill="{col}"/>')
     sample={'title':'Sample Seminar','seminar_date':'2026-12-14','venue':'Sample Venue','organizer_name':'Seminar Coordinator'}
+    sample.update(seminar or {})
+    from .seminar_brand import svg_badge
+    out.append(svg_badge(sample['title'],W/2,113))
     for x,y,t,font,size,maxw,col in text_items(d,'Sample Recipient',sample,'SAMPLE / NOT VALID'):
         family='serif' if font.startswith('Times') else 'sans-serif';weight='bold' if 'Bold' in font else 'normal'
         out.append(f'<text x="{x}" y="{H-y}" font-family="{family}" font-weight="{weight}" font-size="{_size(t,font,size,maxw)}" text-anchor="middle" fill="{col}">{escape(t)}</text>')

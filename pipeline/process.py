@@ -365,29 +365,8 @@ class PDFCertificateGenerator(CertificateGenerator):
             -1
         )
 
-        # CertiFlow emblem
-
-        pdf.setFillColor(NAVY)
-        pdf.setStrokeColor(GOLD)
-        pdf.setLineWidth(1.5)
-
-        pdf.circle(
-            center,
-            height - 75,
-            24,
-            fill=1,
-            stroke=1
-        )
-
-        self.centered_text(
-            pdf,
-            "C",
-            center,
-            height - 85,
-            "Times-Bold",
-            29,
-            GOLD
-        )
+        from certiflow_additions.seminar_brand import draw_badge
+        draw_badge(pdf, seminar.get('title',''), center, height-75)
 
         # CertiFlow brand
 

@@ -33,11 +33,7 @@ def access_filter():
 
 def certificate_directory():
 
-    return (
-        Path(current_app.root_path)
-        / "data"
-        / "generated"
-    )
+    return Path(current_app.config["CERTIFICATE_DIR"])
 
 
 # View accessible certificates

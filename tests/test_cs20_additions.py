@@ -6,10 +6,10 @@ from certiflow_additions.designs import DESIGNS,catalog,preview_svg,generate_des
 from certiflow_additions.storage import ensure_tables,issue_invite,redeem_invite,selected_design,allowed_seminar
 
 class CatalogTests(unittest.TestCase):
-    def test_150_unique_designs(self):
-        self.assertEqual(len(DESIGNS),150)
-        self.assertEqual(Counter(d.category for d in catalog()),{'classic':50,'modern':50,'elegant':50})
-        self.assertEqual(len({preview_svg(d.id) for d in catalog()}),150)
+    def test_180_unique_designs(self):
+        self.assertEqual(len(DESIGNS),180)
+        self.assertEqual(Counter(d.category for d in catalog()),{'classic':60,'modern':60,'elegant':60})
+        self.assertEqual(len({preview_svg(d.id) for d in catalog()}),180)
     def test_pdf_and_qr_for_each_design(self):
         calls=[]
         def qr(code):
@@ -18,7 +18,7 @@ class CatalogTests(unittest.TestCase):
             for d in catalog():
                 r=generate_designed(d.id,{'name':'Sample Student','email':'sample@example.com'},{'title':'Sample Seminar','seminar_date':'2026-12-14','venue':'Sample Venue','organizer_name':'Sample Coordinator'},tmp,qr_factory=qr)
                 self.assertEqual(r['certificate_code'],calls[-1]);self.assertTrue(Path(r['file_path']).read_bytes().startswith(b'%PDF'))
-            self.assertEqual(len(set(calls)),150)
+            self.assertEqual(len(set(calls)),180)
     def test_all_themes_are_seminar_certificates(self):
         for d in catalog():
             svg=preview_svg(d.id)

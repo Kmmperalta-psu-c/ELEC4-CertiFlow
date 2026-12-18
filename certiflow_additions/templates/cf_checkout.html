@@ -1,0 +1,25 @@
+{% extends 'cf_base.html' %}{% block title %}CertiFlow | Premium checkout{% endblock %}{% block content %}
+<div class="panel narrow" style="max-width:660px">
+<h1>Premium checkout</h1>
+{% if payment.mode=='test' %}<p class="notice">TEST MODE — use Xendit test payment methods only. No real money is collected.</p>{% endif %}
+<img src="{{ url_for('cf_additions.preview',design_id=design.id,seminar_id=payment.seminar_id) }}" alt="Selected design" style="width:100%;border-radius:10px;border:1px solid var(--line)">
+<h2>{{ design.name }}</h2><p>{{ seminar.title }}</p>
+<div style="display:flex;align-items:center;justify-content:space-between;margin:20px 0"><span>One-time seminar design license</span><strong style="font-size:28px">₱{{ payment.amount }}</strong></div>
+<p>Order: <code>{{ payment.reference }}</code><br>Status: <strong>{{ payment.status|title }}</strong></p>
+{% if payment.status=='paid' %}
+<p class="notice success">Payment confirmed by Xendit. This design is unlocked for the selected seminar.</p>
+<form method="post" action="{{ url_for('cf_additions.select_design') }}"><input type="hidden" name="csrf_token" value="{{ csrf }}"><input type="hidden" name="seminar_id" value="{{ payment.seminar_id }}"><input type="hidden" name="category" value="{{ design.category }}"><input type="hidden" name="design_id" value="{{ design.id }}"><button class="primary" style="width:100%">Use unlocked design</button></form>
+{% elif payment.status=='pending' %}
+<p>Choose your available payment method in Xendit. CertiFlow never receives card details or e-wallet PINs.</p>
+<a class="btn primary" style="display:block;text-align:center;margin-bottom:12px" href="{{ payment.checkout_url }}" rel="noreferrer">Continue to Xendit Checkout</a>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button style="width:100%">I've paid — check payment status</button></form>
+<p class="foot">Returning from checkout alone does not unlock the design. The server confirms payment with Xendit.</p>
+{% elif payment.status=='creating' %}
+<p class="notice">Checkout could not be confirmed. Do not pay again. Ask your administrator to reconcile this order in the Xendit dashboard.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button>Check payment status</button></form>
+{% else %}
+<p>This checkout is no longer active. Return to the design store to start a new checkout.</p>
+{% endif %}
+<p class="foot"><a href="{{ url_for('cf_additions.gallery',category=design.category,seminar_id=payment.seminar_id) }}">Back to design store</a></p>
+</div>
+{% endblock %}

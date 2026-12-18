@@ -12,7 +12,9 @@ class Config:
 
     SECRET_KEY = os.getenv("SECRET_KEY")
 
-    DATABASE_PATH = BASE_DIR / "data" / "certiflow.db"
+    DATA_DIR = Path(os.getenv("CERTIFLOW_DATA_DIR") or BASE_DIR / "data").resolve()
+
+    DATABASE_PATH = DATA_DIR / "certiflow.db"
 
     MAX_CONTENT_LENGTH = 10 * 1024 * 1024
 
@@ -49,6 +51,6 @@ class Config:
 
     MAIL_TIMEOUT = 15
 
-    MAIL_PREVIEW_DIR = BASE_DIR / "data" / "mail_preview"
+    MAIL_PREVIEW_DIR = DATA_DIR / "mail_preview"
 
-    CERTIFICATE_DIR = BASE_DIR / "data" / "generated"
+    CERTIFICATE_DIR = DATA_DIR / "generated"

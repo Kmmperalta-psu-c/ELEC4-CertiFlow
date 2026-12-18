@@ -101,10 +101,8 @@ def execute_pipeline():
     if not filename.lower().endswith(".csv"):
         return jsonify(error="Only CSV files are allowed."), 400
 
-    base_dir = Path(current_app.root_path)
-
-    upload_dir = base_dir / "data" / "uploads"
-    output_dir = base_dir / "data" / "generated"
+    upload_dir = Path(current_app.config["DATA_DIR"]) / "uploads"
+    output_dir = Path(current_app.config["CERTIFICATE_DIR"])
 
     upload_dir.mkdir(parents=True, exist_ok=True)
     output_dir.mkdir(parents=True, exist_ok=True)

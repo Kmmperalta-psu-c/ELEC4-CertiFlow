@@ -14,12 +14,15 @@ additions_bp=Blueprint('cf_additions',__name__,template_folder='templates')
 def gallery():
     db=get_db(); category=request.args.get('category','classic')
     if category not in PALETTES: abort(404)
-    seminars=db.execute('SELECT id,title FROM seminars WHERE organizer_id=? ORDER BY id DESC',(g.user['id'],)).fetchall()
+    seminars=db.execute("SELECT id,title,seminar_date,venue FROM seminars WHERE organizer_id=? AND status!='cancelled' ORDER BY id DESC",(g.user['id'],)).fetchall()
     seminar_id=request.args.get('seminar_id',type=int)
     if seminar_id is None and seminars: seminar_id=seminars[0]['id']
     if seminar_id is not None and not allowed_seminar(db,seminar_id,g.user): abort(403)
     chosen=selected_design(db,seminar_id) if seminar_id is not None else None
-    return render_template('cf_gallery.html',designs=catalog(category),category=category,seminars=seminars,seminar_id=seminar_id,chosen=chosen,csrf=csrf_token())
+    from .premium import licenses, PRICE, mode
+    from .seminar_brand import brand_key
+    seminar=next((dict(s) for s in seminars if s['id']==seminar_id),None)
+    return render_template('cf_gallery.html',designs=catalog(category),category=category,seminars=seminars,seminar=seminar,seminar_id=seminar_id,chosen=chosen,owned=licenses(db,seminar_id),price=PRICE,payment_mode=mode(),brand_key=brand_key,csrf=csrf_token())
 
 @additions_bp.get('/certificate-designs/preview/<design_id>.svg')
 @role_required('organizer')
@@ -30,7 +33,7 @@ def preview(design_id):
         db=get_db()
         if not allowed_seminar(db,sid,g.user):abort(403)
         seminar=dict(db.execute("SELECT title,seminar_date,venue FROM seminars WHERE id=?",(sid,)).fetchone())
-    return Response(preview_svg(design_id,seminar),mimetype='image/svg+xml',headers={'X-Content-Type-Options':'nosniff','Cache-Control':'private, max-age=3600'})
+    return Response(preview_svg(design_id,seminar),mimetype='image/svg+xml',headers={'X-Content-Type-Options':'nosniff','Cache-Control':'private, no-store'})
 
 @additions_bp.post('/certificate-designs/select')
 @role_required('organizer')
@@ -40,13 +43,15 @@ def select_design():
     if design!='classic' and design not in DESIGNS: abort(400)
     if category not in PALETTES: abort(400)
     ensure_tables(db)
-    from .premium import request_payment
+    from .premium import begin, unlocked
     try:
-        if not request_payment(db,seminar_id,design,request.form):
-            flash('Payment pending admin verification. Select the design again after approval.','success')
-            return redirect(url_for('cf_additions.gallery',category=category,seminar_id=seminar_id))
+        if not db.execute("SELECT 1 FROM seminars WHERE id=? AND status!='cancelled'",(seminar_id,)).fetchone():raise ValueError('Seminar unavailable.')
+        if design!='classic' and DESIGNS[design].category!=category:raise ValueError('Choose a design in this theme.')
+        if not unlocked(db,seminar_id,design):
+            payment=begin(db,seminar_id,design,g.user)
+            return redirect(url_for('cf_additions.payment_order',ref=payment['reference']),code=303)
     except ValueError as exc:
-        db.rollback();flash(str(exc),'error');return redirect(url_for('cf_additions.gallery',category=category,seminar_id=seminar_id))
+        db.rollback();flash(str(exc),'error');return redirect(url_for('cf_additions.gallery',category=category,seminar_id=seminar_id),code=303)
     if design=='classic': db.execute('DELETE FROM certiflow_template_preferences WHERE seminar_id=?',(seminar_id,))
     else: db.execute('INSERT INTO certiflow_template_preferences(seminar_id,design_id) VALUES(?,?) ON CONFLICT(seminar_id) DO UPDATE SET design_id=excluded.design_id',(seminar_id,design))
     db.commit(); flash('Design saved. It will apply to future certificates for this seminar.','success')
@@ -124,16 +129,5 @@ from . import studio
 
 from . import notify_routes
 
-@additions_bp.route('/premium-payments',methods=['GET','POST'])
-@role_required('admin')
-def premium_payments():
-    from .premium import ensure_payments
-    db=get_db();ensure_payments(db)
-    if request.method=='POST':
-        validate_csrf()
-        decision=request.form.get('decision')
-        if decision not in ('approved','rejected'):abort(400)
-        db.execute("UPDATE cf_design_payments SET status=? WHERE seminar_id=? AND design_id=? AND status='pending'",(decision,request.form.get('seminar_id',type=int),request.form.get('design_id')))
-        db.commit();return redirect(url_for('cf_additions.premium_payments'))
-    rows=db.execute('SELECT p.*,s.title FROM cf_design_payments p JOIN seminars s ON s.id=p.seminar_id ORDER BY p.status').fetchall()
-    return render_template('cf_payments.html',rows=rows,csrf=csrf_token())
+
+from . import payment_routes

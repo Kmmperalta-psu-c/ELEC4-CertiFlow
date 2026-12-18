@@ -79,7 +79,7 @@ def run_pipeline(db, seminar_id, source_path, output_dir):
 
     from certiflow_additions.premium import unlocked
     if not unlocked(db,seminar_id,seminar["_certiflow_design_id"]):
-        raise ValueError("Premium design requires approved payment.")
+        raise ValueError("Premium design requires a verified Xendit payment.")
     if seminar["status"] == "cancelled":
         raise ValueError("Cannot process a cancelled seminar.")
 

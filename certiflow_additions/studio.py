@@ -32,10 +32,10 @@ def studio():
             if action=='design':
                 design=values.get('design_id','')
                 if design not in DESIGNS or DESIGNS[design].category!=category:raise ValueError('Choose a design in this theme.')
-                from .premium import request_payment
-                if not request_payment(db,seminar_id,design,values):
-                    flash("Payment pending admin verification. Select again after approval.","success")
-                    return redirect(url_for("cf_additions.studio",seminar_id=seminar_id,category=category),code=303)
+                from .premium import begin, unlocked
+                if not unlocked(db,seminar_id,design):
+                    payment=begin(db,seminar_id,design,g.user)
+                    return redirect(url_for('cf_additions.payment_order',ref=payment['reference']),code=303)
                 ensure_tables(db)
                 db.execute('INSERT INTO certiflow_template_preferences(seminar_id,design_id) VALUES(?,?) ON CONFLICT(seminar_id) DO UPDATE SET design_id=excluded.design_id',(seminar_id,design))
                 db.commit();flash('Design saved. It applies to new certificates only.','success')
@@ -59,10 +59,12 @@ def studio():
                 chosen=selected_design(db,seminar_id)
                 if chosen not in DESIGNS:raise ValueError('Save a certificate design first.')
                 if values.get('design_snapshot')!=chosen:raise ValueError('The seminar design changed. Review the current design first.')
+                from .premium import unlocked
+                if not unlocked(db,seminar_id,chosen):raise ValueError('Unlock this premium design before generating.')
                 rows=eligible_rows(db,seminar_id,ids,'generate')
                 # The real runner validates, deduplicates and checks eligibility again.
                 from pipeline.runner import run_pipeline
-                output_dir=Path(current_app.root_path)/'data'/'generated'
+                output_dir=Path(current_app.config['CERTIFICATE_DIR'])
                 with TemporaryDirectory(prefix='certiflow-studio-') as tmp:
                     path=Path(tmp)/'studio-participants.csv'
                     with path.open('w',encoding='utf-8',newline='') as f:
@@ -80,6 +82,8 @@ def studio():
         return redirect(url_for('cf_additions.studio',seminar_id=seminar_id,category=category),code=303)
     records=roster(db,seminar_id) if seminar else []
     chosen=selected_design(db,seminar_id) if seminar else None
-    response=current_app.make_response(render_template('cf_studio.html',seminars=seminars,seminar=seminar,category=category,designs=catalog(category),chosen=chosen,chosen_design=DESIGNS.get(chosen),records=records,csrf=csrf_token(),max_batch=MAX_BATCH,signature_exists=bool(get_signature(db,seminar_id)) if seminar else False))
+    from .premium import licenses, PRICE, mode, unlocked
+    from .seminar_brand import brand_key
+    response=current_app.make_response(render_template('cf_studio.html',seminars=seminars,seminar=seminar,category=category,designs=catalog(category),chosen=chosen,chosen_design=DESIGNS.get(chosen),records=records,owned=licenses(db,seminar_id),price=PRICE,payment_mode=mode(),brand_key=brand_key,can_generate=bool(chosen and unlocked(db,seminar_id,chosen)),csrf=csrf_token(),max_batch=MAX_BATCH,signature_exists=bool(get_signature(db,seminar_id)) if seminar else False))
     response.headers['Cache-Control']='no-store'
     return response

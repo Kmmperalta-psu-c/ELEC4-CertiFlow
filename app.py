@@ -39,6 +39,8 @@ def create_app():
     app.register_blueprint(additions_bp)
 
     app.jinja_env.globals["get_csrf_token"] = csrf_token
+    from database.seminar_names import SEMINAR_NAMES
+    app.jinja_env.globals["seminar_presets"] = SEMINAR_NAMES
 
     @app.get("/")
     @login_required

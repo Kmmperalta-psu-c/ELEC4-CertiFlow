@@ -74,6 +74,7 @@
             {% if g.user['role'] == 'admin' %}
             <a class="nav-link" href="{{ url_for('cf_additions.approvals') }}">Account Approvals</a>
             <a class="nav-link" href="{{ url_for('cf_additions.assignments') }}">Seminar Assignments</a>
+            <a class="nav-link" href="{{ url_for('cf_additions.premium_payments') }}">Xendit Orders</a>
             {% endif %}
 
             <a class="nav-link" href="#certificates">
@@ -393,12 +394,13 @@
 
                         <input type="hidden" id="seminarId">
 
+                        <datalist id="seminarPresets">{% for title in seminar_presets %}<option value="{{ title }}">{% endfor %}</datalist>
                         <label for="seminarTitle">
                             Seminar Title
                         </label>
 
                         <input type="text"
-                               id="seminarTitle"
+                               id="seminarTitle" list="seminarPresets"
                                required>
 
                         <label for="seminarDescription">

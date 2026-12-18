@@ -1,19 +1,21 @@
-"""Original topic badges, not official institutional logos."""
+"""Original seminar pictograms; replace a PNG only with authorized artwork."""
+from pathlib import Path
+from base64 import b64encode
 from database.seminar_names import SEMINAR_NAMES
-BADGES=[('PY','#3776AB','#FFD343'),('WEB','#E34F26','#F7DF1E'),('SEC','#23395D','#40C9A2'),('AI','#6941C6','#C4B5FD'),('SQL','#00758F','#F29111'),('CLD','#1677B8','#A9DFFF'),('APP','#31834A','#B6E388'),('NET','#245B78','#62D2DC'),('UX','#9B397C','#F4A7D3'),('DEV','#34495E','#83C5BE'),('DATA','#176B87','#F9C74F'),('DF','#344054','#F79009'),('IOT','#126B64','#70D6B5'),('GIT','#D34B32','#FFD0B5'),('API','#4059AD','#A8C7FA'),('PM','#795548','#E8C39E'),('INNO','#6842A0','#F9D65C'),('PRIV','#205C49','#A7D7C5'),('QA','#33691E','#C5E1A5'),('BIZ','#854D0E','#FDE68A')]
-def badge(title):
-    t=str(title).lower()
-    for name,b in zip(SEMINAR_NAMES,BADGES):
-        if t==name.lower():return b
-    for key,i in [('python',0),('web',1),('cybersecurity',2),('machine learning',3),('sql',4),('cloud',5),('mobile',6),('network',7),('ui/ux',8),('software engineering',9),('analytics',10),('forensics',11),('iot',12),('github',13),('api',14),('project management',15),('innovation',16),('privacy',17),('testing',18),('entrepreneurship',19)]:
-        if key in t:return BADGES[i]
-    return ('SEM','#34495E','#C5A36A')
+from reportlab.lib.utils import ImageReader
+KEYS=('python','web','cybersecurity','ai','database','cloud','mobile','network','uiux','software','analytics','forensics','iot','git','api','project','innovation','privacy','testing','business')
+ROOT=Path(__file__).resolve().parent.parent/'static'/'images'/'seminars'
+def brand_key(title):
+    t=str(title).strip().lower()
+    for name,key in zip(SEMINAR_NAMES,KEYS):
+        if t==name.lower():return key
+    for term,key in [('python','python'),('forensic','forensics'),('privacy','privacy'),('cyber','cybersecurity'),('security','cybersecurity'),('machine learning','ai'),('artificial intelligence','ai'),('database','database'),('sql','database'),('cloud','cloud'),('mobile','mobile'),('network','network'),('ui/ux','uiux'),('software testing','testing'),('quality assurance','testing'),('software engineering','software'),('analytics','analytics'),('visualization','analytics'),('internet of things','iot'),('iot','iot'),('github','git'),('git ','git'),('api ','api'),('project management','project'),('innovation','innovation'),('entrepreneur','business'),('web','web')]:
+        if term in t:return key
+    return 'seminar'
+def logo_path(title):
+    return ROOT/(brand_key(title)+'.png')
 def draw_badge(c,title,x,y):
-    from reportlab.lib.colors import HexColor
-    label,a,b=badge(title)
-    c.setFillColor(HexColor(a));c.roundRect(x-27,y-21,54,42,9,fill=1,stroke=0)
-    c.setFillColor(HexColor(b));c.roundRect(x-20,y+11,40,5,2,fill=1,stroke=0)
-    c.setFillColor(HexColor('#FFFFFF'));c.setFont('Helvetica-Bold',15);c.drawCentredString(x,y-7,label)
+    c.drawImage(ImageReader(str(logo_path(title))),x-29,y-29,58,58,mask='auto',preserveAspectRatio=True,anchor='c')
 def svg_badge(title,x,y):
-    label,a,b=badge(title)
-    return f'<rect x="{x-27}" y="{y-21}" width="54" height="42" rx="9" fill="{a}"/><rect x="{x-20}" y="{y-16}" width="40" height="5" rx="2" fill="{b}"/><text x="{x}" y="{y+7}" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="white">{label}</text>'
+    data=b64encode(logo_path(title).read_bytes()).decode('ascii')
+    return f'<image x="{x-29}" y="{y-29}" width="58" height="58" href="data:image/png;base64,{data}" preserveAspectRatio="xMidYMid meet"/>'

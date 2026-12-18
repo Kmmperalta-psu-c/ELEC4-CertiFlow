@@ -219,7 +219,9 @@ def delete_seminar(seminar_id):
         (seminar_id,)
     ).fetchone()[0]
 
-    if participants or pipeline_runs:
+    has_payment_table=db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='cf_xendit_orders'").fetchone()
+    has_orders=has_payment_table and db.execute("SELECT 1 FROM cf_xendit_orders WHERE seminar_id=?",(seminar_id,)).fetchone()
+    if participants or pipeline_runs or has_orders:
         return jsonify(
             error="Cannot delete a seminar with existing records."
         ), 409

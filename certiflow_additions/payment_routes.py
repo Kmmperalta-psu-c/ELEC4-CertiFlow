@@ -34,7 +34,7 @@ def xendit_webhook():
     if payload.get('event') not in ('payment_session.completed','payment_session.expired','payment_session.canceled','payment_session.cancelled'):return '',204
     data=payload.get('data')
     if not isinstance(data,dict) or not isinstance(data.get('reference_id'),str):abort(400)
-    sid=data.get('payment_session_id')
+    sid=data.get('payment_session_id') or data.get('id')
     if not isinstance(sid,str) or not SESSION_RE.fullmatch(sid):abort(400)
     db=get_db(); row=order(db,data['reference_id'])
     if not row:return '',204
